@@ -1,0 +1,3891 @@
+{
+ "exportedAt": "2026-12-05T14:25:53.141Z",
+ "mode": "PWA",
+ "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1",
+ "hardwareConcurrency": 4,
+ "deviceMemory": null,
+ "pageUrl": "https://48vw6g9kr6-create.github.io/reel-editor-poc/index.html",
+ "manual": {
+  "iosVersion": "26.6",
+  "network": "Wi-Fi",
+  "memo": ""
+ },
+ "versions": {
+  "ffmpegWasm": "@ffmpeg/ffmpeg 0.12.15",
+  "core": "@ffmpeg/core 0.12.10（シングルスレッド, ESM）",
+  "fflate": "fflate 0.8.2"
+ },
+ "instruction": "PoC指示書 2026-12-05 更新版（測定e追加・b判定は映像トラック）",
+ "font": "IPA明朝（ipam.ttf, IPAフォントライセンスv1.0）",
+ "timebase": "1/15360（-video_track_timescale 15360）",
+ "telopText": "蛸と鱈に檸檬を添えて\n𩸽と鮟鱇も焼き上げる",
+ "encodeVideo": "-c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360",
+ "filterA": "[0:v]zoompan=z='1+0.06*on/89':x='min(max(iw*0.5-iw/zoom/2,0),iw-iw/zoom)':y='min(max(ih*0.42-ih/zoom/2,0),ih-ih/zoom)':d=1:s=1080x1920:fps=30,drawtext=fontfile=/ipam.ttf:textfile=/telop.txt:fontsize=72:fontcolor=white:borderw=5:bordercolor=black:line_spacing=24:x=64:y=h-th-320,format=yuv420p[v]",
+ "db": {
+  "runs": [
+   {
+    "item": "a",
+    "mode": "PWA",
+    "run": 1,
+    "startedAt": "2026-12-05T14:23:17.527Z",
+    "ms": 8995,
+    "args": "-i seg01.mp4 -filter_complex [0:v]zoompan=z='1+0.06*on/89':x='min(max(iw*0.5-iw/zoom/2,0),iw-iw/zoom)':y='min(max(ih*0.42-ih/zoom/2,0),ih-ih/zoom)':d=1:s=1080x1920:fps=30,drawtext=fontfile=/ipam.ttf:textfile=/telop.txt:fontsize=72:fontcolor=white:borderw=5:bordercolor=black:line_spacing=24:x=64:y=h-th-320,format=yuv420p[v] -map [v] -map 0:a -c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360 -c:a copy -movflags +faststart out_a.mp4",
+    "outBytes": 1419656,
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 3000,
+      "durationMs": 3000
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 3000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 46080,
+       "durationMs": 3000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 90
+       },
+       "sampleCount": 90,
+       "keyframes": 3,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 3000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 3000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 48000,
+       "duration": 145024,
+       "durationMs": 3021.333333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "640": 1,
+        "1024": 141
+       },
+       "sampleCount": 142,
+       "type": "audio",
+       "editDurationMs": 3000
+      }
+     ]
+    },
+    "summary": "出力 1080x1920 High L42 30fps CFR=true 90f timescale=15360 key=3",
+    "ok": true,
+    "endedAt": "2026-12-05T14:23:27.531Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'seg01.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf60.16.100",
+     "  Duration: 00:00:03.00, start: 0.000000, bitrate: 8433 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 (h264) -> zoompan:default",
+     "  format:default -> Stream #0:0 (libx264)",
+     "  Stream #0:1 -> #0:1 (copy)",
+     "[libx264 @ 0xfe7030] using SAR=1/1",
+     "[libx264 @ 0xfe7030] using cpu capabilities: none!",
+     "[libx264 @ 0xfe7030] profile High, level 4.2, 4:2:0, 8-bit",
+     "[libx264 @ 0xfe7030] 264 - core 164 - H.264/MPEG-4 AVC codec - Copyleft 2003-2022 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=30 keyint_min=16 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+     "Output #0, mp4, to 'out_a.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 libx264",
+     "    Side data:",
+     "      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "frame=    1 fps=0.0 q=0.0 size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    ",
+     "frame=   12 fps=0.0 q=26.0 size=       0kB time=00:00:00.40 bitrate=   0.9kbits/s speed=0.626x    ",
+     "frame=   17 fps= 15 q=26.0 size=       0kB time=00:00:00.55 bitrate=   0.7kbits/s speed=0.474x    ",
+     "frame=   24 fps= 14 q=26.0 size=       0kB time=00:00:00.78 bitrate=   0.5kbits/s speed=0.461x    ",
+     "frame=   29 fps= 13 q=26.0 size=     256kB time=00:00:00.96 bitrate=2184.9kbits/s speed=0.425x    ",
+     "frame=   35 fps= 13 q=26.0 size=     256kB time=00:00:01.17 bitrate=1787.7kbits/s speed=0.425x    ",
+     "frame=   41 fps= 12 q=26.0 size=     256kB time=00:00:01.36 bitrate=1536.3kbits/s speed=0.411x    ",
+     "frame=   45 fps= 12 q=26.0 size=     512kB time=00:00:01.49 bitrate=2808.9kbits/s speed=0.387x    ",
+     "frame=   51 fps= 11 q=26.0 size=     512kB time=00:00:01.70 bitrate=2457.8kbits/s speed=0.378x    ",
+     "frame=   57 fps= 11 q=26.0 size=     512kB time=00:00:01.89 bitrate=2209.3kbits/s speed=0.378x    ",
+     "frame=   63 fps= 11 q=26.0 size=     768kB time=00:00:02.09 bitrate=3009.5kbits/s speed=0.367x    ",
+     "frame=   69 fps= 11 q=26.0 size=     768kB time=00:00:02.30 bitrate=2730.8kbits/s speed=0.371x    ",
+     "frame=   73 fps= 11 q=26.0 size=    1024kB time=00:00:02.43 bitrate=3449.4kbits/s speed=0.356x    ",
+     "frame=   79 fps= 11 q=26.0 size=    1024kB time=00:00:02.62 bitrate=3197.0kbits/s speed=0.357x    ",
+     "frame=   85 fps= 11 q=26.0 size=    1024kB time=00:00:02.83 bitrate=2956.6kbits/s speed=0.356x    ",
+     "[mp4 @ 0xfe7b00] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame=   90 fps= 10 q=26.0 Lsize=    1386kB time=00:00:03.00 bitrate=3775.7kbits/s speed=0.337x    ",
+     "video:1334kB audio:47kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.334009%",
+     "[libx264 @ 0xfe7030] frame I:3     Avg QP:18.67  size:162416",
+     "[libx264 @ 0xfe7030] frame P:24    Avg QP:19.01  size: 20336",
+     "[libx264 @ 0xfe7030] frame B:63    Avg QP:19.21  size:  6198",
+     "[libx264 @ 0xfe7030] consecutive B-frames:  6.7%  0.0%  0.0% 93.3%",
+     "[libx264 @ 0xfe7030] mb I  I16..4: 72.2% 19.9%  7.9%",
+     "[libx264 @ 0xfe7030] mb P  I16..4: 30.8%  2.7%  0.2%  P16..4: 18.8%  0.8%  0.3%  0.0%  0.0%    skip:46.3%",
+     "[libx264 @ 0xfe7030] mb B  I16..4:  4.4%  0.5%  0.0%  B16..8:  6.6%  0.7%  0.1%  direct:15.7%  skip:72.1%  L0:36.8% L1:56.3% BI: 6.8%",
+     "[libx264 @ 0xfe7030] 8x8 transform intra:10.8% inter:16.2%",
+     "[libx264 @ 0xfe7030] coded y,uvDC,uvAC intra: 34.0% 85.5% 67.6% inter: 0.9% 21.2% 1.7%",
+     "[libx264 @ 0xfe7030] i16 v,h,dc,p: 65% 15% 19%  1%",
+     "[libx264 @ 0xfe7030] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  5%  9% 80%  1%  1%  1%  1%  1%  1%",
+     "[libx264 @ 0xfe7030] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 30% 20% 18%  3%  8%  5%  4%  6%  6%",
+     "[libx264 @ 0xfe7030] i8c dc,h,v,p: 63% 17% 18%  3%",
+     "[libx264 @ 0xfe7030] Weighted P-Frames: Y:0.0% UV:0.0%",
+     "[libx264 @ 0xfe7030] kb/s:3642.11",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "a",
+    "mode": "PWA",
+    "run": 2,
+    "startedAt": "2026-12-05T14:23:27.532Z",
+    "ms": 9100,
+    "args": "-i seg01.mp4 -filter_complex [0:v]zoompan=z='1+0.06*on/89':x='min(max(iw*0.5-iw/zoom/2,0),iw-iw/zoom)':y='min(max(ih*0.42-ih/zoom/2,0),ih-ih/zoom)':d=1:s=1080x1920:fps=30,drawtext=fontfile=/ipam.ttf:textfile=/telop.txt:fontsize=72:fontcolor=white:borderw=5:bordercolor=black:line_spacing=24:x=64:y=h-th-320,format=yuv420p[v] -map [v] -map 0:a -c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360 -c:a copy -movflags +faststart out_a.mp4",
+    "outBytes": 1419656,
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 3000,
+      "durationMs": 3000
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 3000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 46080,
+       "durationMs": 3000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 90
+       },
+       "sampleCount": 90,
+       "keyframes": 3,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 3000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 3000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 48000,
+       "duration": 145024,
+       "durationMs": 3021.333333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "640": 1,
+        "1024": 141
+       },
+       "sampleCount": 142,
+       "type": "audio",
+       "editDurationMs": 3000
+      }
+     ]
+    },
+    "summary": "出力 1080x1920 High L42 30fps CFR=true 90f timescale=15360 key=3",
+    "ok": true,
+    "endedAt": "2026-12-05T14:23:36.664Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'seg01.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf60.16.100",
+     "  Duration: 00:00:03.00, start: 0.000000, bitrate: 8433 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 (h264) -> zoompan:default",
+     "  format:default -> Stream #0:0 (libx264)",
+     "  Stream #0:1 -> #0:1 (copy)",
+     "frame=    0 fps=0.0 q=0.0 size=       0kB time=-577014:32:22.77 bitrate=  -0.0kbits/s speed=N/A    ",
+     "[libx264 @ 0xfe7720] using SAR=1/1",
+     "[libx264 @ 0xfe7720] using cpu capabilities: none!",
+     "[libx264 @ 0xfe7720] profile High, level 4.2, 4:2:0, 8-bit",
+     "[libx264 @ 0xfe7720] 264 - core 164 - H.264/MPEG-4 AVC codec - Copyleft 2003-2022 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=30 keyint_min=16 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+     "Output #0, mp4, to 'out_a.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 libx264",
+     "    Side data:",
+     "      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "frame=   12 fps=0.0 q=26.0 size=       0kB time=00:00:00.40 bitrate=   0.9kbits/s speed=0.719x    ",
+     "frame=   17 fps= 16 q=26.0 size=       0kB time=00:00:00.55 bitrate=   0.7kbits/s speed=0.518x    ",
+     "frame=   23 fps= 15 q=26.0 size=       0kB time=00:00:00.76 bitrate=   0.5kbits/s speed=0.489x    ",
+     "frame=   29 fps= 13 q=26.0 size=     256kB time=00:00:00.96 bitrate=2184.9kbits/s speed=0.438x    ",
+     "frame=   35 fps= 13 q=26.0 size=     256kB time=00:00:01.17 bitrate=1787.7kbits/s speed=0.433x    ",
+     "frame=   41 fps= 12 q=26.0 size=     256kB time=00:00:01.36 bitrate=1536.3kbits/s speed=0.414x    ",
+     "frame=   44 fps= 12 q=26.0 size=     512kB time=00:00:01.47 bitrate=2849.7kbits/s speed=0.388x    ",
+     "frame=   50 fps= 12 q=26.0 size=     512kB time=00:00:01.66 bitrate=2520.8kbits/s speed=0.385x    ",
+     "frame=   55 fps= 11 q=26.0 size=     512kB time=00:00:01.83 bitrate=2286.3kbits/s speed=0.374x    ",
+     "frame=   60 fps= 11 q=26.0 size=     768kB time=00:00:02.00 bitrate=3137.6kbits/s speed=0.37x    ",
+     "frame=   66 fps= 11 q=26.0 size=     768kB time=00:00:02.19 bitrate=2863.4kbits/s speed=0.369x    ",
+     "frame=   71 fps= 11 q=26.0 size=     768kB time=00:00:02.36 bitrate=2657.0kbits/s speed=0.364x    ",
+     "frame=   75 fps= 11 q=26.0 size=    1024kB time=00:00:02.49 bitrate=3361.0kbits/s speed=0.353x    ",
+     "frame=   81 fps= 11 q=26.0 size=    1024kB time=00:00:02.68 bitrate=3120.9kbits/s speed=0.35x    ",
+     "frame=   87 fps= 11 q=26.0 size=    1024kB time=00:00:02.90 bitrate=2891.4kbits/s speed=0.353x    ",
+     "[mp4 @ 0xfe8210] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame=   90 fps=9.9 q=26.0 Lsize=    1386kB time=00:00:03.00 bitrate=3775.7kbits/s speed=0.332x    ",
+     "video:1334kB audio:47kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.334009%",
+     "[libx264 @ 0xfe7720] frame I:3     Avg QP:18.67  size:162416",
+     "[libx264 @ 0xfe7720] frame P:24    Avg QP:19.01  size: 20336",
+     "[libx264 @ 0xfe7720] frame B:63    Avg QP:19.21  size:  6198",
+     "[libx264 @ 0xfe7720] consecutive B-frames:  6.7%  0.0%  0.0% 93.3%",
+     "[libx264 @ 0xfe7720] mb I  I16..4: 72.2% 19.9%  7.9%",
+     "[libx264 @ 0xfe7720] mb P  I16..4: 30.8%  2.7%  0.2%  P16..4: 18.8%  0.8%  0.3%  0.0%  0.0%    skip:46.3%",
+     "[libx264 @ 0xfe7720] mb B  I16..4:  4.4%  0.5%  0.0%  B16..8:  6.6%  0.7%  0.1%  direct:15.7%  skip:72.1%  L0:36.8% L1:56.3% BI: 6.8%",
+     "[libx264 @ 0xfe7720] 8x8 transform intra:10.8% inter:16.2%",
+     "[libx264 @ 0xfe7720] coded y,uvDC,uvAC intra: 34.0% 85.5% 67.6% inter: 0.9% 21.2% 1.7%",
+     "[libx264 @ 0xfe7720] i16 v,h,dc,p: 65% 15% 19%  1%",
+     "[libx264 @ 0xfe7720] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  5%  9% 80%  1%  1%  1%  1%  1%  1%",
+     "[libx264 @ 0xfe7720] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 30% 20% 18%  3%  8%  5%  4%  6%  6%",
+     "[libx264 @ 0xfe7720] i8c dc,h,v,p: 63% 17% 18%  3%",
+     "[libx264 @ 0xfe7720] Weighted P-Frames: Y:0.0% UV:0.0%",
+     "[libx264 @ 0xfe7720] kb/s:3642.11",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "a",
+    "mode": "PWA",
+    "run": 3,
+    "startedAt": "2026-12-05T14:23:36.664Z",
+    "ms": 9270,
+    "args": "-i seg01.mp4 -filter_complex [0:v]zoompan=z='1+0.06*on/89':x='min(max(iw*0.5-iw/zoom/2,0),iw-iw/zoom)':y='min(max(ih*0.42-ih/zoom/2,0),ih-ih/zoom)':d=1:s=1080x1920:fps=30,drawtext=fontfile=/ipam.ttf:textfile=/telop.txt:fontsize=72:fontcolor=white:borderw=5:bordercolor=black:line_spacing=24:x=64:y=h-th-320,format=yuv420p[v] -map [v] -map 0:a -c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360 -c:a copy -movflags +faststart out_a.mp4",
+    "outBytes": 1419656,
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 3000,
+      "durationMs": 3000
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 3000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 46080,
+       "durationMs": 3000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 90
+       },
+       "sampleCount": 90,
+       "keyframes": 3,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 3000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 3000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 48000,
+       "duration": 145024,
+       "durationMs": 3021.333333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "640": 1,
+        "1024": 141
+       },
+       "sampleCount": 142,
+       "type": "audio",
+       "editDurationMs": 3000
+      }
+     ]
+    },
+    "summary": "出力 1080x1920 High L42 30fps CFR=true 90f timescale=15360 key=3",
+    "ok": true,
+    "endedAt": "2026-12-05T14:23:45.937Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'seg01.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf60.16.100",
+     "  Duration: 00:00:03.00, start: 0.000000, bitrate: 8433 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 (h264) -> zoompan:default",
+     "  format:default -> Stream #0:0 (libx264)",
+     "  Stream #0:1 -> #0:1 (copy)",
+     "frame=    0 fps=0.0 q=0.0 size=       0kB time=-577014:32:22.77 bitrate=  -0.0kbits/s speed=N/A    ",
+     "[libx264 @ 0xebf900] using SAR=1/1",
+     "[libx264 @ 0xebf900] using cpu capabilities: none!",
+     "[libx264 @ 0xebf900] profile High, level 4.2, 4:2:0, 8-bit",
+     "[libx264 @ 0xebf900] 264 - core 164 - H.264/MPEG-4 AVC codec - Copyleft 2003-2022 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=30 keyint_min=16 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+     "Output #0, mp4, to 'out_a.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 libx264",
+     "    Side data:",
+     "      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "frame=   12 fps=0.0 q=26.0 size=       0kB time=00:00:00.40 bitrate=   0.9kbits/s speed=0.668x    ",
+     "frame=   17 fps= 15 q=26.0 size=       0kB time=00:00:00.55 bitrate=   0.7kbits/s speed=0.487x    ",
+     "frame=   23 fps= 14 q=26.0 size=       0kB time=00:00:00.76 bitrate=   0.5kbits/s speed=0.462x    ",
+     "frame=   29 fps= 13 q=26.0 size=     256kB time=00:00:00.96 bitrate=2184.9kbits/s speed=0.417x    ",
+     "frame=   35 fps= 12 q=26.0 size=     256kB time=00:00:01.17 bitrate=1787.7kbits/s speed=0.414x    ",
+     "frame=   41 fps= 12 q=26.0 size=     256kB time=00:00:01.36 bitrate=1536.3kbits/s speed=0.398x    ",
+     "frame=   44 fps= 11 q=26.0 size=     512kB time=00:00:01.47 bitrate=2849.7kbits/s speed=0.374x    ",
+     "frame=   50 fps= 11 q=26.0 size=     512kB time=00:00:01.66 bitrate=2520.8kbits/s speed=0.372x    ",
+     "frame=   55 fps= 11 q=26.0 size=     512kB time=00:00:01.83 bitrate=2286.3kbits/s speed=0.362x    ",
+     "frame=   60 fps= 11 q=26.0 size=     768kB time=00:00:02.00 bitrate=3137.6kbits/s speed=0.359x    ",
+     "frame=   66 fps= 11 q=26.0 size=     768kB time=00:00:02.19 bitrate=2863.4kbits/s speed=0.359x    ",
+     "frame=   71 fps= 11 q=26.0 size=     768kB time=00:00:02.36 bitrate=2657.0kbits/s speed=0.354x    ",
+     "frame=   74 fps= 10 q=26.0 size=    1024kB time=00:00:02.47 bitrate=3389.9kbits/s speed=0.344x    ",
+     "frame=   80 fps= 10 q=26.0 size=    1024kB time=00:00:02.66 bitrate=3145.9kbits/s speed=0.346x    ",
+     "frame=   85 fps= 10 q=26.0 size=    1024kB time=00:00:02.83 bitrate=2956.6kbits/s speed=0.343x    ",
+     "[mp4 @ 0xebf110] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame=   90 fps=9.7 q=26.0 Lsize=    1386kB time=00:00:03.00 bitrate=3775.7kbits/s speed=0.325x    ",
+     "video:1334kB audio:47kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.334009%",
+     "[libx264 @ 0xebf900] frame I:3     Avg QP:18.67  size:162416",
+     "[libx264 @ 0xebf900] frame P:24    Avg QP:19.01  size: 20336",
+     "[libx264 @ 0xebf900] frame B:63    Avg QP:19.21  size:  6198",
+     "[libx264 @ 0xebf900] consecutive B-frames:  6.7%  0.0%  0.0% 93.3%",
+     "[libx264 @ 0xebf900] mb I  I16..4: 72.2% 19.9%  7.9%",
+     "[libx264 @ 0xebf900] mb P  I16..4: 30.8%  2.7%  0.2%  P16..4: 18.8%  0.8%  0.3%  0.0%  0.0%    skip:46.3%",
+     "[libx264 @ 0xebf900] mb B  I16..4:  4.4%  0.5%  0.0%  B16..8:  6.6%  0.7%  0.1%  direct:15.7%  skip:72.1%  L0:36.8% L1:56.3% BI: 6.8%",
+     "[libx264 @ 0xebf900] 8x8 transform intra:10.8% inter:16.2%",
+     "[libx264 @ 0xebf900] coded y,uvDC,uvAC intra: 34.0% 85.5% 67.6% inter: 0.9% 21.2% 1.7%",
+     "[libx264 @ 0xebf900] i16 v,h,dc,p: 65% 15% 19%  1%",
+     "[libx264 @ 0xebf900] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  5%  9% 80%  1%  1%  1%  1%  1%  1%",
+     "[libx264 @ 0xebf900] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 30% 20% 18%  3%  8%  5%  4%  6%  6%",
+     "[libx264 @ 0xebf900] i8c dc,h,v,p: 63% 17% 18%  3%",
+     "[libx264 @ 0xebf900] Weighted P-Frames: Y:0.0% UV:0.0%",
+     "[libx264 @ 0xebf900] kb/s:3642.11",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "b",
+    "mode": "PWA",
+    "run": 1,
+    "startedAt": "2026-12-05T14:24:04.417Z",
+    "ok": true,
+    "ms": 474,
+    "args": "-f concat -safe 0 -i list.txt -map 0 -c copy -movflags +faststart out_b.mp4",
+    "streamCopy": {
+     "video": true,
+     "audio": true
+    },
+    "expectedTotalMs": 60000,
+    "segments": 20,
+    "outBytes": 61086735,
+    "durationError": {
+     "video": {
+      "ms": 0,
+      "frames": 0
+     },
+     "videoByFrames": {
+      "ms": 0,
+      "frames": 0
+     },
+     "videoPresentedExclEmptyEdit": {
+      "ms": 0,
+      "frames": 0
+     },
+     "audioPresented": {
+      "ms": 22,
+      "frames": 0.66
+     },
+     "audioMediaRaw": {
+      "ms": 21.33,
+      "frames": 0.64
+     },
+     "movie": {
+      "ms": 22,
+      "frames": 0.66
+     }
+    },
+    "judgedOn": "映像トラック（mdhd尺＝フレーム数×フレーム間隔）。音声・movie尺は記録のみ（指示書更新版6章b）",
+    "avOffset": {
+     "videoLeadingEmptyMs": 21,
+     "audioLeadingEmptyMs": 0
+    },
+    "videoCfr": true,
+    "videoFps": 30,
+    "boundarySilence": [
+     {
+      "boundary": "1|2",
+      "atMs": 3000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 3021.33,
+        "endMs": 3015.87
+       }
+      ]
+     },
+     {
+      "boundary": "2|3",
+      "atMs": 6000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 6024.1,
+        "endMs": 6013.35
+       }
+      ]
+     },
+     {
+      "boundary": "3|4",
+      "atMs": 9000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "4|5",
+      "atMs": 12000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 12021.4,
+        "endMs": 12014.5
+       }
+      ]
+     },
+     {
+      "boundary": "5|6",
+      "atMs": 15000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 15022,
+        "endMs": 15014.6
+       }
+      ]
+     },
+     {
+      "boundary": "6|7",
+      "atMs": 18000,
+      "silenceMs": 2.8,
+      "intervals": [
+       {
+        "startMs": 18024.4,
+        "endMs": 18009
+       },
+       {
+        "startMs": 18012.1,
+        "endMs": 18014.9
+       }
+      ]
+     },
+     {
+      "boundary": "7|8",
+      "atMs": 21000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "8|9",
+      "atMs": 24000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 24021.3,
+        "endMs": 24017.4
+       }
+      ]
+     },
+     {
+      "boundary": "9|10",
+      "atMs": 27000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 27022.2,
+        "endMs": 27016.1
+       }
+      ]
+     },
+     {
+      "boundary": "10|11",
+      "atMs": 30000,
+      "silenceMs": 3.4,
+      "intervals": [
+       {
+        "startMs": 30006.5,
+        "endMs": 30009.9
+       }
+      ]
+     },
+     {
+      "boundary": "11|12",
+      "atMs": 33000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "12|13",
+      "atMs": 36000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 36021.3,
+        "endMs": 36017.2
+       }
+      ]
+     },
+     {
+      "boundary": "13|14",
+      "atMs": 39000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 39021.3,
+        "endMs": 39014.2
+       }
+      ]
+     },
+     {
+      "boundary": "14|15",
+      "atMs": 42000,
+      "silenceMs": 3.1,
+      "intervals": [
+       {
+        "startMs": 42023.7,
+        "endMs": 42026.8
+       },
+       {
+        "startMs": 42027.3,
+        "endMs": 42012.1
+       }
+      ]
+     },
+     {
+      "boundary": "15|16",
+      "atMs": 45000,
+      "silenceMs": 4.7,
+      "intervals": [
+       {
+        "startMs": 45010.5,
+        "endMs": 45012.9
+       },
+       {
+        "startMs": 45013.2,
+        "endMs": 45015.5
+       }
+      ]
+     },
+     {
+      "boundary": "16|17",
+      "atMs": 48000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 48021.4,
+        "endMs": 48015.9
+       }
+      ]
+     },
+     {
+      "boundary": "17|18",
+      "atMs": 51000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 51022.9,
+        "endMs": 51014.5
+       }
+      ]
+     },
+     {
+      "boundary": "18|19",
+      "atMs": 54000,
+      "silenceMs": 12,
+      "intervals": [
+       {
+        "startMs": 54022.7,
+        "endMs": 54025.3
+       },
+       {
+        "startMs": 54026,
+        "endMs": 54028.6
+       },
+       {
+        "startMs": 54007.3,
+        "endMs": 54014.1
+       }
+      ]
+     },
+     {
+      "boundary": "19|20",
+      "atMs": 57000,
+      "silenceMs": 0,
+      "intervals": []
+     }
+    ],
+    "silenceAll": [
+     {
+      "startMs": 0,
+      "endMs": 6.96
+     },
+     {
+      "startMs": 3021.33,
+      "endMs": 3015.87
+     },
+     {
+      "startMs": 6024.1,
+      "endMs": 6013.35
+     },
+     {
+      "startMs": 12021.4,
+      "endMs": 12014.5
+     },
+     {
+      "startMs": 15022,
+      "endMs": 15014.6
+     },
+     {
+      "startMs": 18024.4,
+      "endMs": 18009
+     },
+     {
+      "startMs": 18012.1,
+      "endMs": 18014.9
+     },
+     {
+      "startMs": 24021.3,
+      "endMs": 24017.4
+     },
+     {
+      "startMs": 27022.2,
+      "endMs": 27016.1
+     },
+     {
+      "startMs": 30006.5,
+      "endMs": 30009.9
+     },
+     {
+      "startMs": 36021.3,
+      "endMs": 36017.2
+     },
+     {
+      "startMs": 39021.3,
+      "endMs": 39014.2
+     },
+     {
+      "startMs": 42023.7,
+      "endMs": 42026.8
+     },
+     {
+      "startMs": 42027.3,
+      "endMs": 42012.1
+     },
+     {
+      "startMs": 45010.5,
+      "endMs": 45012.9
+     },
+     {
+      "startMs": 45013.2,
+      "endMs": 45015.5
+     },
+     {
+      "startMs": 48021.4,
+      "endMs": 48015.9
+     },
+     {
+      "startMs": 51022.9,
+      "endMs": 51014.5
+     },
+     {
+      "startMs": 54022.7,
+      "endMs": 54025.3
+     },
+     {
+      "startMs": 54026,
+      "endMs": 54028.6
+     },
+     {
+      "startMs": 54007.3,
+      "endMs": 54014.1
+     },
+     {
+      "startMs": 60021.3,
+      "endMs": 60029.3
+     }
+    ],
+    "silenceRaw": [
+     "[silencedetect @ 0x14cf2a0] silence_start: 0",
+     "[silencedetect @ 0x14cf2a0] silence_end: 0.00695833 | silence_duration: 0.00695833",
+     "[silencedetect @ 0x14cf2a0] silence_start: 3.02133",
+     "[silencedetect @ 0x14cf2a0] silence_end: 3.01587 | silence_duration: -0.00545833",
+     "[silencedetect @ 0x14cf2a0] silence_start: 6.0241",
+     "[silencedetect @ 0x14cf2a0] silence_end: 6.01335 | silence_duration: -0.01075",
+     "[silencedetect @ 0x14cf2a0] silence_start: 12.0214",
+     "[silencedetect @ 0x14cf2a0] silence_end: 12.0145 | silence_duration: -0.006875",
+     "[silencedetect @ 0x14cf2a0] silence_start: 15.022",
+     "[silencedetect @ 0x14cf2a0] silence_end: 15.0146 | silence_duration: -0.00733333",
+     "[silencedetect @ 0x14cf2a0] silence_start: 18.0244",
+     "[silencedetect @ 0x14cf2a0] silence_end: 18.009 | silence_duration: -0.0154583",
+     "[silencedetect @ 0x14cf2a0] silence_start: 18.0121",
+     "[silencedetect @ 0x14cf2a0] silence_end: 18.0149 | silence_duration: 0.00279167",
+     "[silencedetect @ 0x14cf2a0] silence_start: 24.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 24.0174 | silence_duration: -0.0039375",
+     "[silencedetect @ 0x14cf2a0] silence_start: 27.0222",
+     "[silencedetect @ 0x14cf2a0] silence_end: 27.0161 | silence_duration: -0.00602083",
+     "[silencedetect @ 0x14cf2a0] silence_start: 30.0065",
+     "[silencedetect @ 0x14cf2a0] silence_end: 30.0099 | silence_duration: 0.0033125",
+     "[silencedetect @ 0x14cf2a0] silence_start: 36.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 36.0172 | silence_duration: -0.00408333",
+     "[silencedetect @ 0x14cf2a0] silence_start: 39.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 39.0142 | silence_duration: -0.00710417",
+     "[silencedetect @ 0x14cf2a0] silence_start: 42.0237",
+     "[silencedetect @ 0x14cf2a0] silence_end: 42.0268 | silence_duration: 0.0030625",
+     "[silencedetect @ 0x14cf2a0] silence_start: 42.0273",
+     "[silencedetect @ 0x14cf2a0] silence_end: 42.0121 | silence_duration: -0.0151875",
+     "[silencedetect @ 0x14cf2a0] silence_start: 45.0105",
+     "[silencedetect @ 0x14cf2a0] silence_end: 45.0129 | silence_duration: 0.00239583",
+     "[silencedetect @ 0x14cf2a0] silence_start: 45.0132",
+     "[silencedetect @ 0x14cf2a0] silence_end: 45.0155 | silence_duration: 0.00229167",
+     "[silencedetect @ 0x14cf2a0] silence_start: 48.0214",
+     "[silencedetect @ 0x14cf2a0] silence_end: 48.0159 | silence_duration: -0.0055",
+     "[silencedetect @ 0x14cf2a0] silence_start: 51.0229",
+     "[silencedetect @ 0x14cf2a0] silence_end: 51.0145 | silence_duration: -0.00841667",
+     "[silencedetect @ 0x14cf2a0] silence_start: 54.0227",
+     "[silencedetect @ 0x14cf2a0] silence_end: 54.0253 | silence_duration: 0.00254167",
+     "[silencedetect @ 0x14cf2a0] silence_start: 54.026",
+     "[silencedetect @ 0x14cf2a0] silence_end: 54.0286 | silence_duration: 0.002625",
+     "[silencedetect @ 0x14cf2a0] silence_start: 54.0073",
+     "[silencedetect @ 0x14cf2a0] silence_end: 54.0141 | silence_duration: 0.0068125",
+     "[silencedetect @ 0x14cf2a0] silence_start: 60.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 60.0293 | silence_duration: 0.008"
+    ],
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 60022,
+      "durationMs": 60022
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 21,
+         "mediaTime": -1
+        },
+        {
+         "segDur": 60000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 921600,
+       "durationMs": 60000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 1800
+       },
+       "sampleCount": 1800,
+       "keyframes": 60,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 60000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 60022,
+         "mediaTime": 0
+        }
+       ],
+       "timescale": 48000,
+       "duration": 2881024,
+       "durationMs": 60021.33333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "1": 19,
+        "639": 19,
+        "640": 1,
+        "1024": 2801
+       },
+       "sampleCount": 2840,
+       "type": "audio",
+       "editDurationMs": 60022
+      }
+     ]
+    },
+    "summary": "copy(v/a)=true/true 映像1800f 映像尺誤差=0ms(0f) 音声尺誤差=22ms 映像頭の空き=21ms 境界無音max=12ms",
+    "endedAt": "2026-12-05T14:24:05.029Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf6f0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "Input #0, concat, from 'list.txt':",
+     "  Duration: N/A, start: -0.021333, bitrate: 8420 kb/s",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Output #0, mp4, to 'out_b.mp4':",
+     "  Metadata:",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 8291 kb/s, 30 fps, 30 tbr, 15360 tbn",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 -> #0:0 (copy)",
+     "  Stream #0:1 -> #0:1 (copy)",
+     "frame=    1 fps=0.0 q=-1.0 size=       0kB time=00:00:00.00 bitrate=N/A speed=N/A    ",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xedfc00] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 144384, current: 144000; changing to 144385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x14ff1a0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 288384, current: 288000; changing to 288385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x14ff1a0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 432384, current: 432000; changing to 432385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x14ff1a0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 576384, current: 576000; changing to 576385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x14ff1a0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 720384, current: 720000; changing to 720385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 864384, current: 864000; changing to 864385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1008384, current: 1008000; changing to 1008385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1152384, current: 1152000; changing to 1152385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1296384, current: 1296000; changing to 1296385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1440384, current: 1440000; changing to 1440385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1584384, current: 1584000; changing to 1584385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1728384, current: 1728000; changing to 1728385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 1872384, current: 1872000; changing to 1872385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 2016384, current: 2016000; changing to 2016385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 2160384, current: 2160000; changing to 2160385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 2304384, current: 2304000; changing to 2304385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 2448384, current: 2448000; changing to 2448385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 2592384, current: 2592000; changing to 2592385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1520180] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0xebf410] Non-monotonous DTS in output stream 0:1; previous: 2736384, current: 2736000; changing to 2736385. This may result in incorrect timestamps in the output file.",
+     "[mp4 @ 0xebf410] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame= 1800 fps=0.0 q=-1.0 Lsize=   59655kB time=00:01:00.02 bitrate=8140.9kbits/s speed= 147x    ",
+     "video:58642kB audio:946kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.111508%",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "[silencedetect @ 0x14cf2a0] silence_start: 0",
+     "[silencedetect @ 0x14cf2a0] silence_end: 0.00695833 | silence_duration: 0.00695833",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "[silencedetect @ 0x14cf2a0] silence_start: 3.02133",
+     "[silencedetect @ 0x14cf2a0] silence_end: 3.01587 | silence_duration: -0.00545833",
+     "[silencedetect @ 0x14cf2a0] silence_start: 6.0241",
+     "[silencedetect @ 0x14cf2a0] silence_end: 6.01335 | silence_duration: -0.01075",
+     "[silencedetect @ 0x14cf2a0] silence_start: 12.0214",
+     "[silencedetect @ 0x14cf2a0] silence_end: 12.0145 | silence_duration: -0.006875",
+     "[silencedetect @ 0x14cf2a0] silence_start: 15.022",
+     "[silencedetect @ 0x14cf2a0] silence_end: 15.0146 | silence_duration: -0.00733333",
+     "[silencedetect @ 0x14cf2a0] silence_start: 18.0244",
+     "[silencedetect @ 0x14cf2a0] silence_end: 18.009 | silence_duration: -0.0154583",
+     "[silencedetect @ 0x14cf2a0] silence_start: 18.0121",
+     "[silencedetect @ 0x14cf2a0] silence_end: 18.0149 | silence_duration: 0.00279167",
+     "[silencedetect @ 0x14cf2a0] silence_start: 24.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 24.0174 | silence_duration: -0.0039375",
+     "[silencedetect @ 0x14cf2a0] silence_start: 27.0222",
+     "[silencedetect @ 0x14cf2a0] silence_end: 27.0161 | silence_duration: -0.00602083",
+     "[silencedetect @ 0x14cf2a0] silence_start: 30.0065",
+     "[silencedetect @ 0x14cf2a0] silence_end: 30.0099 | silence_duration: 0.0033125",
+     "size=N/A time=00:00:34.98 bitrate=N/A speed= 603x    ",
+     "[silencedetect @ 0x14cf2a0] silence_start: 36.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 36.0172 | silence_duration: -0.00408333",
+     "[silencedetect @ 0x14cf2a0] silence_start: 39.0213",
+     "[silencedetect @ 0x14cf2a0] silence_end: 39.0142 | silence_duration: -0.00710417",
+     "[silencedetect @ 0x14cf2a0] silence_start: 42.0237",
+     "[silencedetect @ 0x14cf2a0] silence_end: 42.0268 | silence_duration: 0.0030625",
+     "[silencedetect @ 0x14cf2a0] silence_start: 42.0273",
+     "[silencedetect @ 0x14cf2a0] silence_end: 42.0121 | silence_duration: -0.0151875",
+     "[silencedetect @ 0x14cf2a0] silence_start: 45.0105",
+     "[silencedetect @ 0x14cf2a0] silence_end: 45.0129 | silence_duration: 0.00239583",
+     "[silencedetect @ 0x14cf2a0] silence_start: 45.0132",
+     "[silencedetect @ 0x14cf2a0] silence_end: 45.0155 | silence_duration: 0.00229167",
+     "[silencedetect @ 0x14cf2a0] silence_start: 48.0214",
+     "[silencedetect @ 0x14cf2a0] silence_end: 48.0159 | silence_duration: -0.0055",
+     "[silencedetect @ 0x14cf2a0] silence_start: 51.0229",
+     "[silencedetect @ 0x14cf2a0] silence_end: 51.0145 | silence_duration: -0.00841667",
+     "[silencedetect @ 0x14cf2a0] silence_start: 54.0227",
+     "[silencedetect @ 0x14cf2a0] silence_end: 54.0253 | silence_duration: 0.00254167",
+     "[silencedetect @ 0x14cf2a0] silence_start: 54.026",
+     "[silencedetect @ 0x14cf2a0] silence_end: 54.0286 | silence_duration: 0.002625",
+     "[silencedetect @ 0x14cf2a0] silence_start: 54.0073",
+     "[silencedetect @ 0x14cf2a0] silence_end: 54.0141 | silence_duration: 0.0068125",
+     "[silencedetect @ 0x14cf2a0] silence_start: 60.0213",
+     "size=N/A time=00:01:00.02 bitrate=N/A speed= 706x    ",
+     "video:0kB audio:11360kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[silencedetect @ 0x14cf2a0] silence_end: 60.0293 | silence_duration: 0.008",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "b",
+    "mode": "PWA",
+    "run": 2,
+    "startedAt": "2026-12-05T14:24:05.030Z",
+    "ok": true,
+    "ms": 392,
+    "args": "-f concat -safe 0 -i list.txt -map 0 -c copy -movflags +faststart out_b.mp4",
+    "streamCopy": {
+     "video": true,
+     "audio": true
+    },
+    "expectedTotalMs": 60000,
+    "segments": 20,
+    "outBytes": 61086735,
+    "durationError": {
+     "video": {
+      "ms": 0,
+      "frames": 0
+     },
+     "videoByFrames": {
+      "ms": 0,
+      "frames": 0
+     },
+     "videoPresentedExclEmptyEdit": {
+      "ms": 0,
+      "frames": 0
+     },
+     "audioPresented": {
+      "ms": 22,
+      "frames": 0.66
+     },
+     "audioMediaRaw": {
+      "ms": 21.33,
+      "frames": 0.64
+     },
+     "movie": {
+      "ms": 22,
+      "frames": 0.66
+     }
+    },
+    "judgedOn": "映像トラック（mdhd尺＝フレーム数×フレーム間隔）。音声・movie尺は記録のみ（指示書更新版6章b）",
+    "avOffset": {
+     "videoLeadingEmptyMs": 21,
+     "audioLeadingEmptyMs": 0
+    },
+    "videoCfr": true,
+    "videoFps": 30,
+    "boundarySilence": [
+     {
+      "boundary": "1|2",
+      "atMs": 3000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 3021.33,
+        "endMs": 3015.87
+       }
+      ]
+     },
+     {
+      "boundary": "2|3",
+      "atMs": 6000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 6024.1,
+        "endMs": 6013.35
+       }
+      ]
+     },
+     {
+      "boundary": "3|4",
+      "atMs": 9000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "4|5",
+      "atMs": 12000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 12021.4,
+        "endMs": 12014.5
+       }
+      ]
+     },
+     {
+      "boundary": "5|6",
+      "atMs": 15000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 15022,
+        "endMs": 15014.6
+       }
+      ]
+     },
+     {
+      "boundary": "6|7",
+      "atMs": 18000,
+      "silenceMs": 2.8,
+      "intervals": [
+       {
+        "startMs": 18024.4,
+        "endMs": 18009
+       },
+       {
+        "startMs": 18012.1,
+        "endMs": 18014.9
+       }
+      ]
+     },
+     {
+      "boundary": "7|8",
+      "atMs": 21000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "8|9",
+      "atMs": 24000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 24021.3,
+        "endMs": 24017.4
+       }
+      ]
+     },
+     {
+      "boundary": "9|10",
+      "atMs": 27000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 27022.2,
+        "endMs": 27016.1
+       }
+      ]
+     },
+     {
+      "boundary": "10|11",
+      "atMs": 30000,
+      "silenceMs": 3.4,
+      "intervals": [
+       {
+        "startMs": 30006.5,
+        "endMs": 30009.9
+       }
+      ]
+     },
+     {
+      "boundary": "11|12",
+      "atMs": 33000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "12|13",
+      "atMs": 36000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 36021.3,
+        "endMs": 36017.2
+       }
+      ]
+     },
+     {
+      "boundary": "13|14",
+      "atMs": 39000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 39021.3,
+        "endMs": 39014.2
+       }
+      ]
+     },
+     {
+      "boundary": "14|15",
+      "atMs": 42000,
+      "silenceMs": 3.1,
+      "intervals": [
+       {
+        "startMs": 42023.7,
+        "endMs": 42026.8
+       },
+       {
+        "startMs": 42027.3,
+        "endMs": 42012.1
+       }
+      ]
+     },
+     {
+      "boundary": "15|16",
+      "atMs": 45000,
+      "silenceMs": 4.7,
+      "intervals": [
+       {
+        "startMs": 45010.5,
+        "endMs": 45012.9
+       },
+       {
+        "startMs": 45013.2,
+        "endMs": 45015.5
+       }
+      ]
+     },
+     {
+      "boundary": "16|17",
+      "atMs": 48000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 48021.4,
+        "endMs": 48015.9
+       }
+      ]
+     },
+     {
+      "boundary": "17|18",
+      "atMs": 51000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 51022.9,
+        "endMs": 51014.5
+       }
+      ]
+     },
+     {
+      "boundary": "18|19",
+      "atMs": 54000,
+      "silenceMs": 12,
+      "intervals": [
+       {
+        "startMs": 54022.7,
+        "endMs": 54025.3
+       },
+       {
+        "startMs": 54026,
+        "endMs": 54028.6
+       },
+       {
+        "startMs": 54007.3,
+        "endMs": 54014.1
+       }
+      ]
+     },
+     {
+      "boundary": "19|20",
+      "atMs": 57000,
+      "silenceMs": 0,
+      "intervals": []
+     }
+    ],
+    "silenceAll": [
+     {
+      "startMs": 0,
+      "endMs": 6.96
+     },
+     {
+      "startMs": 3021.33,
+      "endMs": 3015.87
+     },
+     {
+      "startMs": 6024.1,
+      "endMs": 6013.35
+     },
+     {
+      "startMs": 12021.4,
+      "endMs": 12014.5
+     },
+     {
+      "startMs": 15022,
+      "endMs": 15014.6
+     },
+     {
+      "startMs": 18024.4,
+      "endMs": 18009
+     },
+     {
+      "startMs": 18012.1,
+      "endMs": 18014.9
+     },
+     {
+      "startMs": 24021.3,
+      "endMs": 24017.4
+     },
+     {
+      "startMs": 27022.2,
+      "endMs": 27016.1
+     },
+     {
+      "startMs": 30006.5,
+      "endMs": 30009.9
+     },
+     {
+      "startMs": 36021.3,
+      "endMs": 36017.2
+     },
+     {
+      "startMs": 39021.3,
+      "endMs": 39014.2
+     },
+     {
+      "startMs": 42023.7,
+      "endMs": 42026.8
+     },
+     {
+      "startMs": 42027.3,
+      "endMs": 42012.1
+     },
+     {
+      "startMs": 45010.5,
+      "endMs": 45012.9
+     },
+     {
+      "startMs": 45013.2,
+      "endMs": 45015.5
+     },
+     {
+      "startMs": 48021.4,
+      "endMs": 48015.9
+     },
+     {
+      "startMs": 51022.9,
+      "endMs": 51014.5
+     },
+     {
+      "startMs": 54022.7,
+      "endMs": 54025.3
+     },
+     {
+      "startMs": 54026,
+      "endMs": 54028.6
+     },
+     {
+      "startMs": 54007.3,
+      "endMs": 54014.1
+     },
+     {
+      "startMs": 60021.3,
+      "endMs": 60029.3
+     }
+    ],
+    "silenceRaw": [
+     "[silencedetect @ 0x152c3e0] silence_start: 0",
+     "[silencedetect @ 0x152c3e0] silence_end: 0.00695833 | silence_duration: 0.00695833",
+     "[silencedetect @ 0x152c3e0] silence_start: 3.02133",
+     "[silencedetect @ 0x152c3e0] silence_end: 3.01587 | silence_duration: -0.00545833",
+     "[silencedetect @ 0x152c3e0] silence_start: 6.0241",
+     "[silencedetect @ 0x152c3e0] silence_end: 6.01335 | silence_duration: -0.01075",
+     "[silencedetect @ 0x152c3e0] silence_start: 12.0214",
+     "[silencedetect @ 0x152c3e0] silence_end: 12.0145 | silence_duration: -0.006875",
+     "[silencedetect @ 0x152c3e0] silence_start: 15.022",
+     "[silencedetect @ 0x152c3e0] silence_end: 15.0146 | silence_duration: -0.00733333",
+     "[silencedetect @ 0x152c3e0] silence_start: 18.0244",
+     "[silencedetect @ 0x152c3e0] silence_end: 18.009 | silence_duration: -0.0154583",
+     "[silencedetect @ 0x152c3e0] silence_start: 18.0121",
+     "[silencedetect @ 0x152c3e0] silence_end: 18.0149 | silence_duration: 0.00279167",
+     "[silencedetect @ 0x152c3e0] silence_start: 24.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 24.0174 | silence_duration: -0.0039375",
+     "[silencedetect @ 0x152c3e0] silence_start: 27.0222",
+     "[silencedetect @ 0x152c3e0] silence_end: 27.0161 | silence_duration: -0.00602083",
+     "[silencedetect @ 0x152c3e0] silence_start: 30.0065",
+     "[silencedetect @ 0x152c3e0] silence_end: 30.0099 | silence_duration: 0.0033125",
+     "[silencedetect @ 0x152c3e0] silence_start: 36.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 36.0172 | silence_duration: -0.00408333",
+     "[silencedetect @ 0x152c3e0] silence_start: 39.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 39.0142 | silence_duration: -0.00710417",
+     "[silencedetect @ 0x152c3e0] silence_start: 42.0237",
+     "[silencedetect @ 0x152c3e0] silence_end: 42.0268 | silence_duration: 0.0030625",
+     "[silencedetect @ 0x152c3e0] silence_start: 42.0273",
+     "[silencedetect @ 0x152c3e0] silence_end: 42.0121 | silence_duration: -0.0151875",
+     "[silencedetect @ 0x152c3e0] silence_start: 45.0105",
+     "[silencedetect @ 0x152c3e0] silence_end: 45.0129 | silence_duration: 0.00239583",
+     "[silencedetect @ 0x152c3e0] silence_start: 45.0132",
+     "[silencedetect @ 0x152c3e0] silence_end: 45.0155 | silence_duration: 0.00229167",
+     "[silencedetect @ 0x152c3e0] silence_start: 48.0214",
+     "[silencedetect @ 0x152c3e0] silence_end: 48.0159 | silence_duration: -0.0055",
+     "[silencedetect @ 0x152c3e0] silence_start: 51.0229",
+     "[silencedetect @ 0x152c3e0] silence_end: 51.0145 | silence_duration: -0.00841667",
+     "[silencedetect @ 0x152c3e0] silence_start: 54.0227",
+     "[silencedetect @ 0x152c3e0] silence_end: 54.0253 | silence_duration: 0.00254167",
+     "[silencedetect @ 0x152c3e0] silence_start: 54.026",
+     "[silencedetect @ 0x152c3e0] silence_end: 54.0286 | silence_duration: 0.002625",
+     "[silencedetect @ 0x152c3e0] silence_start: 54.0073",
+     "[silencedetect @ 0x152c3e0] silence_end: 54.0141 | silence_duration: 0.0068125",
+     "[silencedetect @ 0x152c3e0] silence_start: 60.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 60.0293 | silence_duration: 0.008"
+    ],
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 60022,
+      "durationMs": 60022
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 21,
+         "mediaTime": -1
+        },
+        {
+         "segDur": 60000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 921600,
+       "durationMs": 60000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 1800
+       },
+       "sampleCount": 1800,
+       "keyframes": 60,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 60000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 60022,
+         "mediaTime": 0
+        }
+       ],
+       "timescale": 48000,
+       "duration": 2881024,
+       "durationMs": 60021.33333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "1": 19,
+        "639": 19,
+        "640": 1,
+        "1024": 2801
+       },
+       "sampleCount": 2840,
+       "type": "audio",
+       "editDurationMs": 60022
+      }
+     ]
+    },
+    "summary": "copy(v/a)=true/true 映像1800f 映像尺誤差=0ms(0f) 音声尺誤差=22ms 映像頭の空き=21ms 境界無音max=12ms",
+    "endedAt": "2026-12-05T14:24:05.519Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf6f0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "Input #0, concat, from 'list.txt':",
+     "  Duration: N/A, start: -0.021333, bitrate: 8420 kb/s",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Output #0, mp4, to 'out_b.mp4':",
+     "  Metadata:",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 8291 kb/s, 30 fps, 30 tbr, 15360 tbn",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 -> #0:0 (copy)",
+     "  Stream #0:1 -> #0:1 (copy)",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xfe8300] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 144384, current: 144000; changing to 144385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf8e0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 288384, current: 288000; changing to 288385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x14cfab0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 432384, current: 432000; changing to 432385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xfe88e0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 576384, current: 576000; changing to 576385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f170] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 720384, current: 720000; changing to 720385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f150] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 864384, current: 864000; changing to 864385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f130] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1008384, current: 1008000; changing to 1008385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf430] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1152384, current: 1152000; changing to 1152385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf430] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1296384, current: 1296000; changing to 1296385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf430] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1440384, current: 1440000; changing to 1440385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf430] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1584384, current: 1584000; changing to 1584385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf430] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1728384, current: 1728000; changing to 1728385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf430] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 1872384, current: 1872000; changing to 1872385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f570] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 2016384, current: 2016000; changing to 2016385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f570] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 2160384, current: 2160000; changing to 2160385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f570] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 2304384, current: 2304000; changing to 2304385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f570] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 2448384, current: 2448000; changing to 2448385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9f570] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 2592384, current: 2592000; changing to 2592385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf4ddc0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x14ff930] Non-monotonous DTS in output stream 0:1; previous: 2736384, current: 2736000; changing to 2736385. This may result in incorrect timestamps in the output file.",
+     "[mp4 @ 0x14ff930] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame= 1800 fps=0.0 q=-1.0 Lsize=   59655kB time=00:01:00.02 bitrate=8140.9kbits/s speed= 169x    ",
+     "video:58642kB audio:946kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.111508%",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "[silencedetect @ 0x152c3e0] silence_start: 0",
+     "[silencedetect @ 0x152c3e0] silence_end: 0.00695833 | silence_duration: 0.00695833",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "[silencedetect @ 0x152c3e0] silence_start: 3.02133",
+     "[silencedetect @ 0x152c3e0] silence_end: 3.01587 | silence_duration: -0.00545833",
+     "[silencedetect @ 0x152c3e0] silence_start: 6.0241",
+     "[silencedetect @ 0x152c3e0] silence_end: 6.01335 | silence_duration: -0.01075",
+     "[silencedetect @ 0x152c3e0] silence_start: 12.0214",
+     "[silencedetect @ 0x152c3e0] silence_end: 12.0145 | silence_duration: -0.006875",
+     "[silencedetect @ 0x152c3e0] silence_start: 15.022",
+     "[silencedetect @ 0x152c3e0] silence_end: 15.0146 | silence_duration: -0.00733333",
+     "[silencedetect @ 0x152c3e0] silence_start: 18.0244",
+     "[silencedetect @ 0x152c3e0] silence_end: 18.009 | silence_duration: -0.0154583",
+     "[silencedetect @ 0x152c3e0] silence_start: 18.0121",
+     "[silencedetect @ 0x152c3e0] silence_end: 18.0149 | silence_duration: 0.00279167",
+     "[silencedetect @ 0x152c3e0] silence_start: 24.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 24.0174 | silence_duration: -0.0039375",
+     "[silencedetect @ 0x152c3e0] silence_start: 27.0222",
+     "[silencedetect @ 0x152c3e0] silence_end: 27.0161 | silence_duration: -0.00602083",
+     "size=N/A time=00:00:29.13 bitrate=N/A speed= 940x    ",
+     "[silencedetect @ 0x152c3e0] silence_start: 30.0065",
+     "[silencedetect @ 0x152c3e0] silence_end: 30.0099 | silence_duration: 0.0033125",
+     "[silencedetect @ 0x152c3e0] silence_start: 36.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 36.0172 | silence_duration: -0.00408333",
+     "[silencedetect @ 0x152c3e0] silence_start: 39.0213",
+     "[silencedetect @ 0x152c3e0] silence_end: 39.0142 | silence_duration: -0.00710417",
+     "[silencedetect @ 0x152c3e0] silence_start: 42.0237",
+     "[silencedetect @ 0x152c3e0] silence_end: 42.0268 | silence_duration: 0.0030625",
+     "[silencedetect @ 0x152c3e0] silence_start: 42.0273",
+     "[silencedetect @ 0x152c3e0] silence_end: 42.0121 | silence_duration: -0.0151875",
+     "[silencedetect @ 0x152c3e0] silence_start: 45.0105",
+     "[silencedetect @ 0x152c3e0] silence_end: 45.0129 | silence_duration: 0.00239583",
+     "[silencedetect @ 0x152c3e0] silence_start: 45.0132",
+     "[silencedetect @ 0x152c3e0] silence_end: 45.0155 | silence_duration: 0.00229167",
+     "[silencedetect @ 0x152c3e0] silence_start: 48.0214",
+     "[silencedetect @ 0x152c3e0] silence_end: 48.0159 | silence_duration: -0.0055",
+     "[silencedetect @ 0x152c3e0] silence_start: 51.0229",
+     "[silencedetect @ 0x152c3e0] silence_end: 51.0145 | silence_duration: -0.00841667",
+     "[silencedetect @ 0x152c3e0] silence_start: 54.0227",
+     "[silencedetect @ 0x152c3e0] silence_end: 54.0253 | silence_duration: 0.00254167",
+     "[silencedetect @ 0x152c3e0] silence_start: 54.026",
+     "[silencedetect @ 0x152c3e0] silence_end: 54.0286 | silence_duration: 0.002625",
+     "[silencedetect @ 0x152c3e0] silence_start: 54.0073",
+     "[silencedetect @ 0x152c3e0] silence_end: 54.0141 | silence_duration: 0.0068125",
+     "[silencedetect @ 0x152c3e0] silence_start: 60.0213",
+     "size=N/A time=00:01:00.02 bitrate=N/A speed=1.05e+03x    ",
+     "video:0kB audio:11360kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[silencedetect @ 0x152c3e0] silence_end: 60.0293 | silence_duration: 0.008",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "b",
+    "mode": "PWA",
+    "run": 3,
+    "startedAt": "2026-12-05T14:24:05.519Z",
+    "ok": true,
+    "ms": 417,
+    "args": "-f concat -safe 0 -i list.txt -map 0 -c copy -movflags +faststart out_b.mp4",
+    "streamCopy": {
+     "video": true,
+     "audio": true
+    },
+    "expectedTotalMs": 60000,
+    "segments": 20,
+    "outBytes": 61086735,
+    "durationError": {
+     "video": {
+      "ms": 0,
+      "frames": 0
+     },
+     "videoByFrames": {
+      "ms": 0,
+      "frames": 0
+     },
+     "videoPresentedExclEmptyEdit": {
+      "ms": 0,
+      "frames": 0
+     },
+     "audioPresented": {
+      "ms": 22,
+      "frames": 0.66
+     },
+     "audioMediaRaw": {
+      "ms": 21.33,
+      "frames": 0.64
+     },
+     "movie": {
+      "ms": 22,
+      "frames": 0.66
+     }
+    },
+    "judgedOn": "映像トラック（mdhd尺＝フレーム数×フレーム間隔）。音声・movie尺は記録のみ（指示書更新版6章b）",
+    "avOffset": {
+     "videoLeadingEmptyMs": 21,
+     "audioLeadingEmptyMs": 0
+    },
+    "videoCfr": true,
+    "videoFps": 30,
+    "boundarySilence": [
+     {
+      "boundary": "1|2",
+      "atMs": 3000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 3021.33,
+        "endMs": 3015.87
+       }
+      ]
+     },
+     {
+      "boundary": "2|3",
+      "atMs": 6000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 6024.1,
+        "endMs": 6013.35
+       }
+      ]
+     },
+     {
+      "boundary": "3|4",
+      "atMs": 9000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "4|5",
+      "atMs": 12000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 12021.4,
+        "endMs": 12014.5
+       }
+      ]
+     },
+     {
+      "boundary": "5|6",
+      "atMs": 15000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 15022,
+        "endMs": 15014.6
+       }
+      ]
+     },
+     {
+      "boundary": "6|7",
+      "atMs": 18000,
+      "silenceMs": 2.8,
+      "intervals": [
+       {
+        "startMs": 18024.4,
+        "endMs": 18009
+       },
+       {
+        "startMs": 18012.1,
+        "endMs": 18014.9
+       }
+      ]
+     },
+     {
+      "boundary": "7|8",
+      "atMs": 21000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "8|9",
+      "atMs": 24000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 24021.3,
+        "endMs": 24017.4
+       }
+      ]
+     },
+     {
+      "boundary": "9|10",
+      "atMs": 27000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 27022.2,
+        "endMs": 27016.1
+       }
+      ]
+     },
+     {
+      "boundary": "10|11",
+      "atMs": 30000,
+      "silenceMs": 3.4,
+      "intervals": [
+       {
+        "startMs": 30006.5,
+        "endMs": 30009.9
+       }
+      ]
+     },
+     {
+      "boundary": "11|12",
+      "atMs": 33000,
+      "silenceMs": 0,
+      "intervals": []
+     },
+     {
+      "boundary": "12|13",
+      "atMs": 36000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 36021.3,
+        "endMs": 36017.2
+       }
+      ]
+     },
+     {
+      "boundary": "13|14",
+      "atMs": 39000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 39021.3,
+        "endMs": 39014.2
+       }
+      ]
+     },
+     {
+      "boundary": "14|15",
+      "atMs": 42000,
+      "silenceMs": 3.1,
+      "intervals": [
+       {
+        "startMs": 42023.7,
+        "endMs": 42026.8
+       },
+       {
+        "startMs": 42027.3,
+        "endMs": 42012.1
+       }
+      ]
+     },
+     {
+      "boundary": "15|16",
+      "atMs": 45000,
+      "silenceMs": 4.7,
+      "intervals": [
+       {
+        "startMs": 45010.5,
+        "endMs": 45012.9
+       },
+       {
+        "startMs": 45013.2,
+        "endMs": 45015.5
+       }
+      ]
+     },
+     {
+      "boundary": "16|17",
+      "atMs": 48000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 48021.4,
+        "endMs": 48015.9
+       }
+      ]
+     },
+     {
+      "boundary": "17|18",
+      "atMs": 51000,
+      "silenceMs": 0,
+      "intervals": [
+       {
+        "startMs": 51022.9,
+        "endMs": 51014.5
+       }
+      ]
+     },
+     {
+      "boundary": "18|19",
+      "atMs": 54000,
+      "silenceMs": 12,
+      "intervals": [
+       {
+        "startMs": 54022.7,
+        "endMs": 54025.3
+       },
+       {
+        "startMs": 54026,
+        "endMs": 54028.6
+       },
+       {
+        "startMs": 54007.3,
+        "endMs": 54014.1
+       }
+      ]
+     },
+     {
+      "boundary": "19|20",
+      "atMs": 57000,
+      "silenceMs": 0,
+      "intervals": []
+     }
+    ],
+    "silenceAll": [
+     {
+      "startMs": 0,
+      "endMs": 6.96
+     },
+     {
+      "startMs": 3021.33,
+      "endMs": 3015.87
+     },
+     {
+      "startMs": 6024.1,
+      "endMs": 6013.35
+     },
+     {
+      "startMs": 12021.4,
+      "endMs": 12014.5
+     },
+     {
+      "startMs": 15022,
+      "endMs": 15014.6
+     },
+     {
+      "startMs": 18024.4,
+      "endMs": 18009
+     },
+     {
+      "startMs": 18012.1,
+      "endMs": 18014.9
+     },
+     {
+      "startMs": 24021.3,
+      "endMs": 24017.4
+     },
+     {
+      "startMs": 27022.2,
+      "endMs": 27016.1
+     },
+     {
+      "startMs": 30006.5,
+      "endMs": 30009.9
+     },
+     {
+      "startMs": 36021.3,
+      "endMs": 36017.2
+     },
+     {
+      "startMs": 39021.3,
+      "endMs": 39014.2
+     },
+     {
+      "startMs": 42023.7,
+      "endMs": 42026.8
+     },
+     {
+      "startMs": 42027.3,
+      "endMs": 42012.1
+     },
+     {
+      "startMs": 45010.5,
+      "endMs": 45012.9
+     },
+     {
+      "startMs": 45013.2,
+      "endMs": 45015.5
+     },
+     {
+      "startMs": 48021.4,
+      "endMs": 48015.9
+     },
+     {
+      "startMs": 51022.9,
+      "endMs": 51014.5
+     },
+     {
+      "startMs": 54022.7,
+      "endMs": 54025.3
+     },
+     {
+      "startMs": 54026,
+      "endMs": 54028.6
+     },
+     {
+      "startMs": 54007.3,
+      "endMs": 54014.1
+     },
+     {
+      "startMs": 60021.3,
+      "endMs": 60029.3
+     }
+    ],
+    "silenceRaw": [
+     "[silencedetect @ 0x15cc4a0] silence_start: 0",
+     "[silencedetect @ 0x15cc4a0] silence_end: 0.00695833 | silence_duration: 0.00695833",
+     "[silencedetect @ 0x15cc4a0] silence_start: 3.02133",
+     "[silencedetect @ 0x15cc4a0] silence_end: 3.01587 | silence_duration: -0.00545833",
+     "[silencedetect @ 0x15cc4a0] silence_start: 6.0241",
+     "[silencedetect @ 0x15cc4a0] silence_end: 6.01335 | silence_duration: -0.01075",
+     "[silencedetect @ 0x15cc4a0] silence_start: 12.0214",
+     "[silencedetect @ 0x15cc4a0] silence_end: 12.0145 | silence_duration: -0.006875",
+     "[silencedetect @ 0x15cc4a0] silence_start: 15.022",
+     "[silencedetect @ 0x15cc4a0] silence_end: 15.0146 | silence_duration: -0.00733333",
+     "[silencedetect @ 0x15cc4a0] silence_start: 18.0244",
+     "[silencedetect @ 0x15cc4a0] silence_end: 18.009 | silence_duration: -0.0154583",
+     "[silencedetect @ 0x15cc4a0] silence_start: 18.0121",
+     "[silencedetect @ 0x15cc4a0] silence_end: 18.0149 | silence_duration: 0.00279167",
+     "[silencedetect @ 0x15cc4a0] silence_start: 24.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 24.0174 | silence_duration: -0.0039375",
+     "[silencedetect @ 0x15cc4a0] silence_start: 27.0222",
+     "[silencedetect @ 0x15cc4a0] silence_end: 27.0161 | silence_duration: -0.00602083",
+     "[silencedetect @ 0x15cc4a0] silence_start: 30.0065",
+     "[silencedetect @ 0x15cc4a0] silence_end: 30.0099 | silence_duration: 0.0033125",
+     "[silencedetect @ 0x15cc4a0] silence_start: 36.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 36.0172 | silence_duration: -0.00408333",
+     "[silencedetect @ 0x15cc4a0] silence_start: 39.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 39.0142 | silence_duration: -0.00710417",
+     "[silencedetect @ 0x15cc4a0] silence_start: 42.0237",
+     "[silencedetect @ 0x15cc4a0] silence_end: 42.0268 | silence_duration: 0.0030625",
+     "[silencedetect @ 0x15cc4a0] silence_start: 42.0273",
+     "[silencedetect @ 0x15cc4a0] silence_end: 42.0121 | silence_duration: -0.0151875",
+     "[silencedetect @ 0x15cc4a0] silence_start: 45.0105",
+     "[silencedetect @ 0x15cc4a0] silence_end: 45.0129 | silence_duration: 0.00239583",
+     "[silencedetect @ 0x15cc4a0] silence_start: 45.0132",
+     "[silencedetect @ 0x15cc4a0] silence_end: 45.0155 | silence_duration: 0.00229167",
+     "[silencedetect @ 0x15cc4a0] silence_start: 48.0214",
+     "[silencedetect @ 0x15cc4a0] silence_end: 48.0159 | silence_duration: -0.0055",
+     "[silencedetect @ 0x15cc4a0] silence_start: 51.0229",
+     "[silencedetect @ 0x15cc4a0] silence_end: 51.0145 | silence_duration: -0.00841667",
+     "[silencedetect @ 0x15cc4a0] silence_start: 54.0227",
+     "[silencedetect @ 0x15cc4a0] silence_end: 54.0253 | silence_duration: 0.00254167",
+     "[silencedetect @ 0x15cc4a0] silence_start: 54.026",
+     "[silencedetect @ 0x15cc4a0] silence_end: 54.0286 | silence_duration: 0.002625",
+     "[silencedetect @ 0x15cc4a0] silence_start: 54.0073",
+     "[silencedetect @ 0x15cc4a0] silence_end: 54.0141 | silence_duration: 0.0068125",
+     "[silencedetect @ 0x15cc4a0] silence_start: 60.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 60.0293 | silence_duration: 0.008"
+    ],
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 60022,
+      "durationMs": 60022
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 21,
+         "mediaTime": -1
+        },
+        {
+         "segDur": 60000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 921600,
+       "durationMs": 60000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 1800
+       },
+       "sampleCount": 1800,
+       "keyframes": 60,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 60000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 60022,
+         "mediaTime": 0
+        }
+       ],
+       "timescale": 48000,
+       "duration": 2881024,
+       "durationMs": 60021.33333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "1": 19,
+        "639": 19,
+        "640": 1,
+        "1024": 2801
+       },
+       "sampleCount": 2840,
+       "type": "audio",
+       "editDurationMs": 60022
+      }
+     ]
+    },
+    "summary": "copy(v/a)=true/true 映像1800f 映像尺誤差=0ms(0f) 音声尺誤差=22ms 映像頭の空き=21ms 境界無音max=12ms",
+    "endedAt": "2026-12-05T14:24:06.037Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xebf6f0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "Input #0, concat, from 'list.txt':",
+     "  Duration: N/A, start: -0.021333, bitrate: 8420 kb/s",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Output #0, mp4, to 'out_b.mp4':",
+     "  Metadata:",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 8291 kb/s, 30 fps, 30 tbr, 15360 tbn",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 -> #0:0 (copy)",
+     "  Stream #0:1 -> #0:1 (copy)",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 144384, current: 144000; changing to 144385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 288384, current: 288000; changing to 288385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 432384, current: 432000; changing to 432385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xedee90] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 576384, current: 576000; changing to 576385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 720384, current: 720000; changing to 720385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 864384, current: 864000; changing to 864385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1008384, current: 1008000; changing to 1008385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1152384, current: 1152000; changing to 1152385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1296384, current: 1296000; changing to 1296385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1440384, current: 1440000; changing to 1440385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1584384, current: 1584000; changing to 1584385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1728384, current: 1728000; changing to 1728385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 1872384, current: 1872000; changing to 1872385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x151c2b0] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 2016384, current: 2016000; changing to 2016385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 2160384, current: 2160000; changing to 2160385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 2304384, current: 2304000; changing to 2304385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 2448384, current: 2448000; changing to 2448385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0xf9d030] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 2592384, current: 2592000; changing to 2592385. This may result in incorrect timestamps in the output file.",
+     "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x1518e80] Auto-inserting h264_mp4toannexb bitstream filter",
+     "[mp4 @ 0x151da30] Non-monotonous DTS in output stream 0:1; previous: 2736384, current: 2736000; changing to 2736385. This may result in incorrect timestamps in the output file.",
+     "[mp4 @ 0x151da30] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame= 1800 fps=0.0 q=-1.0 Lsize=   59655kB time=00:01:00.02 bitrate=8140.9kbits/s speed= 159x    ",
+     "video:58642kB audio:946kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.111508%",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "[silencedetect @ 0x15cc4a0] silence_start: 0",
+     "[silencedetect @ 0x15cc4a0] silence_end: 0.00695833 | silence_duration: 0.00695833",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "[silencedetect @ 0x15cc4a0] silence_start: 3.02133",
+     "[silencedetect @ 0x15cc4a0] silence_end: 3.01587 | silence_duration: -0.00545833",
+     "[silencedetect @ 0x15cc4a0] silence_start: 6.0241",
+     "[silencedetect @ 0x15cc4a0] silence_end: 6.01335 | silence_duration: -0.01075",
+     "[silencedetect @ 0x15cc4a0] silence_start: 12.0214",
+     "[silencedetect @ 0x15cc4a0] silence_end: 12.0145 | silence_duration: -0.006875",
+     "[silencedetect @ 0x15cc4a0] silence_start: 15.022",
+     "[silencedetect @ 0x15cc4a0] silence_end: 15.0146 | silence_duration: -0.00733333",
+     "[silencedetect @ 0x15cc4a0] silence_start: 18.0244",
+     "[silencedetect @ 0x15cc4a0] silence_end: 18.009 | silence_duration: -0.0154583",
+     "[silencedetect @ 0x15cc4a0] silence_start: 18.0121",
+     "[silencedetect @ 0x15cc4a0] silence_end: 18.0149 | silence_duration: 0.00279167",
+     "size=N/A time=00:00:20.47 bitrate=N/A speed=1.08e+03x    ",
+     "[silencedetect @ 0x15cc4a0] silence_start: 24.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 24.0174 | silence_duration: -0.0039375",
+     "[silencedetect @ 0x15cc4a0] silence_start: 27.0222",
+     "[silencedetect @ 0x15cc4a0] silence_end: 27.0161 | silence_duration: -0.00602083",
+     "[silencedetect @ 0x15cc4a0] silence_start: 30.0065",
+     "[silencedetect @ 0x15cc4a0] silence_end: 30.0099 | silence_duration: 0.0033125",
+     "[silencedetect @ 0x15cc4a0] silence_start: 36.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 36.0172 | silence_duration: -0.00408333",
+     "[silencedetect @ 0x15cc4a0] silence_start: 39.0213",
+     "[silencedetect @ 0x15cc4a0] silence_end: 39.0142 | silence_duration: -0.00710417",
+     "[silencedetect @ 0x15cc4a0] silence_start: 42.0237",
+     "[silencedetect @ 0x15cc4a0] silence_end: 42.0268 | silence_duration: 0.0030625",
+     "[silencedetect @ 0x15cc4a0] silence_start: 42.0273",
+     "[silencedetect @ 0x15cc4a0] silence_end: 42.0121 | silence_duration: -0.0151875",
+     "[silencedetect @ 0x15cc4a0] silence_start: 45.0105",
+     "[silencedetect @ 0x15cc4a0] silence_end: 45.0129 | silence_duration: 0.00239583",
+     "[silencedetect @ 0x15cc4a0] silence_start: 45.0132",
+     "[silencedetect @ 0x15cc4a0] silence_end: 45.0155 | silence_duration: 0.00229167",
+     "[silencedetect @ 0x15cc4a0] silence_start: 48.0214",
+     "[silencedetect @ 0x15cc4a0] silence_end: 48.0159 | silence_duration: -0.0055",
+     "[silencedetect @ 0x15cc4a0] silence_start: 51.0229",
+     "[silencedetect @ 0x15cc4a0] silence_end: 51.0145 | silence_duration: -0.00841667",
+     "[silencedetect @ 0x15cc4a0] silence_start: 54.0227",
+     "[silencedetect @ 0x15cc4a0] silence_end: 54.0253 | silence_duration: 0.00254167",
+     "[silencedetect @ 0x15cc4a0] silence_start: 54.026",
+     "[silencedetect @ 0x15cc4a0] silence_end: 54.0286 | silence_duration: 0.002625",
+     "[silencedetect @ 0x15cc4a0] silence_start: 54.0073",
+     "[silencedetect @ 0x15cc4a0] silence_end: 54.0141 | silence_duration: 0.0068125",
+     "[silencedetect @ 0x15cc4a0] silence_start: 60.0213",
+     "size=N/A time=00:01:00.02 bitrate=N/A speed=1.13e+03x    ",
+     "video:0kB audio:11360kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[silencedetect @ 0x15cc4a0] silence_end: 60.0293 | silence_duration: 0.008",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "c",
+    "mode": "PWA",
+    "run": 1,
+    "startedAt": "2026-12-05T14:25:14.513Z",
+    "ms": 1889,
+    "pass1Ms": 1161,
+    "pass2Ms": 728,
+    "before": {
+     "input_i": "-18.97",
+     "input_tp": "-11.56",
+     "input_lra": "7.80",
+     "input_thresh": "-28.97",
+     "output_i": "-15.75",
+     "output_tp": "-8.61",
+     "output_lra": "6.70",
+     "output_thresh": "-25.75",
+     "normalization_type": "dynamic",
+     "target_offset": "-0.25"
+    },
+    "after": {
+     "input_i": "-16.02",
+     "input_tp": "-8.48",
+     "input_lra": "7.90",
+     "input_thresh": "-26.02",
+     "output_i": "-15.75",
+     "output_tp": "-8.70",
+     "output_lra": "6.70",
+     "output_thresh": "-25.75",
+     "normalization_type": "dynamic",
+     "target_offset": "-0.25"
+    },
+    "afterLufs": -16.02,
+    "videoCopy": true,
+    "args": "-i out_b.mp4 -map 0:v -map 0:a -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-18.97:measured_TP=-11.56:measured_LRA=7.80:measured_thresh=-28.97:offset=-0.25:linear=true:print_format=summary -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart out_c.mp4",
+    "ok": true,
+    "summary": "前-18.97 → 後-16.02 LUFS（2パス: 1161+728ms）",
+    "endedAt": "2026-12-05T14:25:17.540Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "size=N/A time=-577014:32:22.77 bitrate=N/A speed=N/A    ",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "size=N/A time=00:00:25.40 bitrate=N/A speed=50.8x    ",
+     "size=N/A time=00:00:52.30 bitrate=N/A speed=52.3x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=53.8x    ",
+     "video:0kB audio:45440kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[Parsed_loudnorm_0 @ 0x15f2ac0] ",
+     "{",
+     "\t\"input_i\" : \"-18.97\",",
+     "\t\"input_tp\" : \"-11.56\",",
+     "\t\"input_lra\" : \"7.80\",",
+     "\t\"input_thresh\" : \"-28.97\",",
+     "\t\"output_i\" : \"-15.75\",",
+     "\t\"output_tp\" : \"-8.61\",",
+     "\t\"output_lra\" : \"6.70\",",
+     "\t\"output_thresh\" : \"-25.75\",",
+     "\t\"normalization_type\" : \"dynamic\",",
+     "\t\"target_offset\" : \"-0.25\"",
+     "}",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 -> #0:0 (copy)",
+     "  Stream #0:1 -> #0:1 (aac (native) -> aac (native))",
+     "Output #0, mp4, to 'out_c.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 aac",
+     "frame=  845 fps=0.0 q=-1.0 size=   28160kB time=00:00:28.33 bitrate=8142.7kbits/s speed=79.4x    ",
+     "[mp4 @ 0x155aaf0] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame= 1800 fps=0.0 q=-1.0 Lsize=   59657kB time=00:01:00.58 bitrate=8066.4kbits/s speed=85.2x    ",
+     "video:58642kB audio:949kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.110526%",
+     "[Parsed_loudnorm_0 @ 0x15f3480] ",
+     "Input Integrated:    -18.8 LUFS",
+     "Input True Peak:     -11.6 dBTP",
+     "Input LRA:             6.9 LU",
+     "Input Threshold:     -28.8 LUFS",
+     "",
+     "Output Integrated:   -15.8 LUFS",
+     "Output True Peak:     -8.7 dBTP",
+     "Output LRA:            6.8 LU",
+     "Output Threshold:    -25.8 LUFS",
+     "",
+     "Normalization Type:   Linear",
+     "Target Offset:        -0.2 LU",
+     "[aac @ 0xebcaa0] Qavg: 799.829",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_c.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.59, start: 0.000000, bitrate: 8066 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "size=N/A time=00:00:06.00 bitrate=N/A speed=45.8x    ",
+     "size=N/A time=00:00:33.00 bitrate=N/A speed=52.2x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=54.2x    ",
+     "video:0kB audio:45440kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[Parsed_loudnorm_0 @ 0x14cf930] ",
+     "{",
+     "\t\"input_i\" : \"-16.02\",",
+     "\t\"input_tp\" : \"-8.48\",",
+     "\t\"input_lra\" : \"7.90\",",
+     "\t\"input_thresh\" : \"-26.02\",",
+     "\t\"output_i\" : \"-15.75\",",
+     "\t\"output_tp\" : \"-8.70\",",
+     "\t\"output_lra\" : \"6.70\",",
+     "\t\"output_thresh\" : \"-25.75\",",
+     "\t\"normalization_type\" : \"dynamic\",",
+     "\t\"target_offset\" : \"-0.25\"",
+     "}",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "c",
+    "mode": "PWA",
+    "run": 2,
+    "startedAt": "2026-12-05T14:25:17.540Z",
+    "ms": 1866,
+    "pass1Ms": 1143,
+    "pass2Ms": 723,
+    "before": {
+     "input_i": "-18.97",
+     "input_tp": "-11.56",
+     "input_lra": "7.80",
+     "input_thresh": "-28.97",
+     "output_i": "-15.75",
+     "output_tp": "-8.61",
+     "output_lra": "6.70",
+     "output_thresh": "-25.75",
+     "normalization_type": "dynamic",
+     "target_offset": "-0.25"
+    },
+    "after": {
+     "input_i": "-16.02",
+     "input_tp": "-8.48",
+     "input_lra": "7.90",
+     "input_thresh": "-26.02",
+     "output_i": "-15.75",
+     "output_tp": "-8.70",
+     "output_lra": "6.70",
+     "output_thresh": "-25.75",
+     "normalization_type": "dynamic",
+     "target_offset": "-0.25"
+    },
+    "afterLufs": -16.02,
+    "videoCopy": true,
+    "args": "-i out_b.mp4 -map 0:v -map 0:a -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-18.97:measured_TP=-11.56:measured_LRA=7.80:measured_thresh=-28.97:offset=-0.25:linear=true:print_format=summary -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart out_c.mp4",
+    "ok": true,
+    "summary": "前-18.97 → 後-16.02 LUFS（2パス: 1143+723ms）",
+    "endedAt": "2026-12-05T14:25:20.578Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "size=N/A time=-577014:32:22.77 bitrate=N/A speed=N/A    ",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "size=N/A time=00:00:25.70 bitrate=N/A speed=51.4x    ",
+     "size=N/A time=00:00:52.40 bitrate=N/A speed=52.4x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=53.8x    ",
+     "video:0kB audio:45440kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[Parsed_loudnorm_0 @ 0x1520200] ",
+     "{",
+     "\t\"input_i\" : \"-18.97\",",
+     "\t\"input_tp\" : \"-11.56\",",
+     "\t\"input_lra\" : \"7.80\",",
+     "\t\"input_thresh\" : \"-28.97\",",
+     "\t\"output_i\" : \"-15.75\",",
+     "\t\"output_tp\" : \"-8.61\",",
+     "\t\"output_lra\" : \"6.70\",",
+     "\t\"output_thresh\" : \"-25.75\",",
+     "\t\"normalization_type\" : \"dynamic\",",
+     "\t\"target_offset\" : \"-0.25\"",
+     "}",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 -> #0:0 (copy)",
+     "  Stream #0:1 -> #0:1 (aac (native) -> aac (native))",
+     "Output #0, mp4, to 'out_c.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 aac",
+     "frame=  882 fps=0.0 q=-1.0 size=   29440kB time=00:00:29.58 bitrate=8150.7kbits/s speed=82.9x    ",
+     "[mp4 @ 0xebf390] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame= 1800 fps=0.0 q=-1.0 Lsize=   59657kB time=00:01:00.58 bitrate=8066.4kbits/s speed=85.8x    ",
+     "video:58642kB audio:949kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.110526%",
+     "[Parsed_loudnorm_0 @ 0x152c9a0] ",
+     "Input Integrated:    -18.8 LUFS",
+     "Input True Peak:     -11.6 dBTP",
+     "Input LRA:             6.9 LU",
+     "Input Threshold:     -28.8 LUFS",
+     "",
+     "Output Integrated:   -15.8 LUFS",
+     "Output True Peak:     -8.7 dBTP",
+     "Output LRA:            6.8 LU",
+     "Output Threshold:    -25.8 LUFS",
+     "",
+     "Normalization Type:   Linear",
+     "Target Offset:        -0.2 LU",
+     "[aac @ 0x14f2f20] Qavg: 799.829",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_c.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.59, start: 0.000000, bitrate: 8066 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "size=N/A time=00:00:05.90 bitrate=N/A speed=  44x    ",
+     "size=N/A time=00:00:31.90 bitrate=N/A speed=50.3x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=52.5x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=52.5x    ",
+     "video:0kB audio:45440kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[Parsed_loudnorm_0 @ 0x15dc6a0] ",
+     "{",
+     "\t\"input_i\" : \"-16.02\",",
+     "\t\"input_tp\" : \"-8.48\",",
+     "\t\"input_lra\" : \"7.90\",",
+     "\t\"input_thresh\" : \"-26.02\",",
+     "\t\"output_i\" : \"-15.75\",",
+     "\t\"output_tp\" : \"-8.70\",",
+     "\t\"output_lra\" : \"6.70\",",
+     "\t\"output_thresh\" : \"-25.75\",",
+     "\t\"normalization_type\" : \"dynamic\",",
+     "\t\"target_offset\" : \"-0.25\"",
+     "}",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "c",
+    "mode": "PWA",
+    "run": 3,
+    "startedAt": "2026-12-05T14:25:20.579Z",
+    "ms": 1905,
+    "pass1Ms": 1173,
+    "pass2Ms": 732,
+    "before": {
+     "input_i": "-18.97",
+     "input_tp": "-11.56",
+     "input_lra": "7.80",
+     "input_thresh": "-28.97",
+     "output_i": "-15.75",
+     "output_tp": "-8.61",
+     "output_lra": "6.70",
+     "output_thresh": "-25.75",
+     "normalization_type": "dynamic",
+     "target_offset": "-0.25"
+    },
+    "after": {
+     "input_i": "-16.02",
+     "input_tp": "-8.48",
+     "input_lra": "7.90",
+     "input_thresh": "-26.02",
+     "output_i": "-15.75",
+     "output_tp": "-8.70",
+     "output_lra": "6.70",
+     "output_thresh": "-25.75",
+     "normalization_type": "dynamic",
+     "target_offset": "-0.25"
+    },
+    "afterLufs": -16.02,
+    "videoCopy": true,
+    "args": "-i out_b.mp4 -map 0:v -map 0:a -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-18.97:measured_TP=-11.56:measured_LRA=7.80:measured_thresh=-28.97:offset=-0.25:linear=true:print_format=summary -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart out_c.mp4",
+    "ok": true,
+    "summary": "前-18.97 → 後-16.02 LUFS（2パス: 1173+732ms）",
+    "endedAt": "2026-12-05T14:25:23.697Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "size=N/A time=00:00:24.00 bitrate=N/A speed=49.7x    ",
+     "size=N/A time=00:00:50.10 bitrate=N/A speed=50.9x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=52.4x    ",
+     "video:0kB audio:45440kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[Parsed_loudnorm_0 @ 0x15f3060] ",
+     "{",
+     "\t\"input_i\" : \"-18.97\",",
+     "\t\"input_tp\" : \"-11.56\",",
+     "\t\"input_lra\" : \"7.80\",",
+     "\t\"input_thresh\" : \"-28.97\",",
+     "\t\"output_i\" : \"-15.75\",",
+     "\t\"output_tp\" : \"-8.61\",",
+     "\t\"output_lra\" : \"6.70\",",
+     "\t\"output_thresh\" : \"-25.75\",",
+     "\t\"normalization_type\" : \"dynamic\",",
+     "\t\"target_offset\" : \"-0.25\"",
+     "}",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_b.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.02, start: 0.000000, bitrate: 8141 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 129 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 -> #0:0 (copy)",
+     "  Stream #0:1 -> #0:1 (aac (native) -> aac (native))",
+     "Output #0, mp4, to 'out_c.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 aac",
+     "frame=  749 fps=0.0 q=-1.0 size=   24576kB time=00:00:25.13 bitrate=8011.2kbits/s speed=80.8x    ",
+     "[mp4 @ 0x155b440] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame= 1800 fps=0.0 q=-1.0 Lsize=   59657kB time=00:01:00.58 bitrate=8066.4kbits/s speed=84.7x    ",
+     "video:58642kB audio:949kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.110526%",
+     "[Parsed_loudnorm_0 @ 0x15f3bf0] ",
+     "Input Integrated:    -18.8 LUFS",
+     "Input True Peak:     -11.6 dBTP",
+     "Input LRA:             6.9 LU",
+     "Input Threshold:     -28.8 LUFS",
+     "",
+     "Output Integrated:   -15.8 LUFS",
+     "Output True Peak:     -8.7 dBTP",
+     "Output LRA:            6.8 LU",
+     "Output Threshold:    -25.8 LUFS",
+     "",
+     "Normalization Type:   Linear",
+     "Target Offset:        -0.2 LU",
+     "[aac @ 0x14ff500] Qavg: 799.829",
+     "Aborted()",
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_c.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Duration: 00:01:00.59, start: 0.000000, bitrate: 8066 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8006 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))",
+     "Output #0, null, to 'pipe:':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc59.37.100 pcm_s16le",
+     "size=N/A time=00:00:02.50 bitrate=N/A speed=31.6x    ",
+     "size=N/A time=00:00:27.30 bitrate=N/A speed=47.1x    ",
+     "size=N/A time=00:00:53.20 bitrate=N/A speed=49.2x    ",
+     "size=N/A time=00:01:00.58 bitrate=N/A speed=50.7x    ",
+     "video:0kB audio:45440kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown",
+     "[Parsed_loudnorm_0 @ 0x15dccd0] ",
+     "{",
+     "\t\"input_i\" : \"-16.02\",",
+     "\t\"input_tp\" : \"-8.48\",",
+     "\t\"input_lra\" : \"7.90\",",
+     "\t\"input_thresh\" : \"-26.02\",",
+     "\t\"output_i\" : \"-15.75\",",
+     "\t\"output_tp\" : \"-8.70\",",
+     "\t\"output_lra\" : \"6.70\",",
+     "\t\"output_thresh\" : \"-25.75\",",
+     "\t\"normalization_type\" : \"dynamic\",",
+     "\t\"target_offset\" : \"-0.25\"",
+     "}",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "d",
+    "mode": "PWA",
+    "run": 1,
+    "startedAt": "2026-12-05T14:25:29.113Z",
+    "ms": 180,
+    "ok": true,
+    "source": "server",
+    "zipBytes": 61070118,
+    "downloadMs": 4110,
+    "fileCount": 21,
+    "expectedCount": 21,
+    "unzippedBytes": 61121689,
+    "files": [
+     {
+      "name": "project.json",
+      "bytes": 10835
+     },
+     {
+      "name": "segments/seg04.mp4",
+      "bytes": 3218485
+     },
+     {
+      "name": "segments/seg09.mp4",
+      "bytes": 3094484
+     },
+     {
+      "name": "segments/seg11.mp4",
+      "bytes": 3214063
+     },
+     {
+      "name": "segments/seg14.mp4",
+      "bytes": 2345676
+     },
+     {
+      "name": "segments/seg17.mp4",
+      "bytes": 3067361
+     },
+     {
+      "name": "segments/seg03.mp4",
+      "bytes": 2707883
+     },
+     {
+      "name": "segments/seg06.mp4",
+      "bytes": 2917927
+     },
+     {
+      "name": "segments/seg08.mp4",
+      "bytes": 3088871
+     },
+     {
+      "name": "segments/seg02.mp4",
+      "bytes": 3189374
+     },
+     {
+      "name": "segments/seg07.mp4",
+      "bytes": 2856079
+     },
+     {
+      "name": "segments/seg13.mp4",
+      "bytes": 2896996
+     },
+     {
+      "name": "segments/seg18.mp4",
+      "bytes": 2785128
+     },
+     {
+      "name": "segments/seg10.mp4",
+      "bytes": 3059926
+     },
+     {
+      "name": "segments/seg05.mp4",
+      "bytes": 3257821
+     },
+     {
+      "name": "segments/seg01.mp4",
+      "bytes": 3162640
+     },
+     {
+      "name": "segments/seg15.mp4",
+      "bytes": 2963625
+     },
+     {
+      "name": "segments/seg19.mp4",
+      "bytes": 3293953
+     },
+     {
+      "name": "segments/seg12.mp4",
+      "bytes": 3073444
+     },
+     {
+      "name": "segments/seg20.mp4",
+      "bytes": 3476513
+     },
+     {
+      "name": "segments/seg16.mp4",
+      "bytes": 3440605
+     }
+    ],
+    "summary": "ZIP 61070118 bytes → 21/21 files, 61121689 bytes",
+    "endedAt": "2026-12-05T14:25:29.293Z",
+    "wentBackground": false,
+    "log": []
+   },
+   {
+    "item": "d",
+    "mode": "PWA",
+    "run": 2,
+    "startedAt": "2026-12-05T14:25:29.293Z",
+    "ms": 167,
+    "ok": true,
+    "source": "server",
+    "zipBytes": 61070118,
+    "downloadMs": 4110,
+    "fileCount": 21,
+    "expectedCount": 21,
+    "unzippedBytes": 61121689,
+    "files": [
+     {
+      "name": "project.json",
+      "bytes": 10835
+     },
+     {
+      "name": "segments/seg04.mp4",
+      "bytes": 3218485
+     },
+     {
+      "name": "segments/seg09.mp4",
+      "bytes": 3094484
+     },
+     {
+      "name": "segments/seg11.mp4",
+      "bytes": 3214063
+     },
+     {
+      "name": "segments/seg14.mp4",
+      "bytes": 2345676
+     },
+     {
+      "name": "segments/seg17.mp4",
+      "bytes": 3067361
+     },
+     {
+      "name": "segments/seg03.mp4",
+      "bytes": 2707883
+     },
+     {
+      "name": "segments/seg06.mp4",
+      "bytes": 2917927
+     },
+     {
+      "name": "segments/seg08.mp4",
+      "bytes": 3088871
+     },
+     {
+      "name": "segments/seg02.mp4",
+      "bytes": 3189374
+     },
+     {
+      "name": "segments/seg07.mp4",
+      "bytes": 2856079
+     },
+     {
+      "name": "segments/seg13.mp4",
+      "bytes": 2896996
+     },
+     {
+      "name": "segments/seg18.mp4",
+      "bytes": 2785128
+     },
+     {
+      "name": "segments/seg10.mp4",
+      "bytes": 3059926
+     },
+     {
+      "name": "segments/seg05.mp4",
+      "bytes": 3257821
+     },
+     {
+      "name": "segments/seg01.mp4",
+      "bytes": 3162640
+     },
+     {
+      "name": "segments/seg15.mp4",
+      "bytes": 2963625
+     },
+     {
+      "name": "segments/seg19.mp4",
+      "bytes": 3293953
+     },
+     {
+      "name": "segments/seg12.mp4",
+      "bytes": 3073444
+     },
+     {
+      "name": "segments/seg20.mp4",
+      "bytes": 3476513
+     },
+     {
+      "name": "segments/seg16.mp4",
+      "bytes": 3440605
+     }
+    ],
+    "summary": "ZIP 61070118 bytes → 21/21 files, 61121689 bytes",
+    "endedAt": "2026-12-05T14:25:29.461Z",
+    "wentBackground": false,
+    "log": []
+   },
+   {
+    "item": "d",
+    "mode": "PWA",
+    "run": 3,
+    "startedAt": "2026-12-05T14:25:29.462Z",
+    "ms": 168,
+    "ok": true,
+    "source": "server",
+    "zipBytes": 61070118,
+    "downloadMs": 4110,
+    "fileCount": 21,
+    "expectedCount": 21,
+    "unzippedBytes": 61121689,
+    "files": [
+     {
+      "name": "project.json",
+      "bytes": 10835
+     },
+     {
+      "name": "segments/seg04.mp4",
+      "bytes": 3218485
+     },
+     {
+      "name": "segments/seg09.mp4",
+      "bytes": 3094484
+     },
+     {
+      "name": "segments/seg11.mp4",
+      "bytes": 3214063
+     },
+     {
+      "name": "segments/seg14.mp4",
+      "bytes": 2345676
+     },
+     {
+      "name": "segments/seg17.mp4",
+      "bytes": 3067361
+     },
+     {
+      "name": "segments/seg03.mp4",
+      "bytes": 2707883
+     },
+     {
+      "name": "segments/seg06.mp4",
+      "bytes": 2917927
+     },
+     {
+      "name": "segments/seg08.mp4",
+      "bytes": 3088871
+     },
+     {
+      "name": "segments/seg02.mp4",
+      "bytes": 3189374
+     },
+     {
+      "name": "segments/seg07.mp4",
+      "bytes": 2856079
+     },
+     {
+      "name": "segments/seg13.mp4",
+      "bytes": 2896996
+     },
+     {
+      "name": "segments/seg18.mp4",
+      "bytes": 2785128
+     },
+     {
+      "name": "segments/seg10.mp4",
+      "bytes": 3059926
+     },
+     {
+      "name": "segments/seg05.mp4",
+      "bytes": 3257821
+     },
+     {
+      "name": "segments/seg01.mp4",
+      "bytes": 3162640
+     },
+     {
+      "name": "segments/seg15.mp4",
+      "bytes": 2963625
+     },
+     {
+      "name": "segments/seg19.mp4",
+      "bytes": 3293953
+     },
+     {
+      "name": "segments/seg12.mp4",
+      "bytes": 3073444
+     },
+     {
+      "name": "segments/seg20.mp4",
+      "bytes": 3476513
+     },
+     {
+      "name": "segments/seg16.mp4",
+      "bytes": 3440605
+     }
+    ],
+    "summary": "ZIP 61070118 bytes → 21/21 files, 61121689 bytes",
+    "endedAt": "2026-12-05T14:25:29.629Z",
+    "wentBackground": false,
+    "log": []
+   },
+   {
+    "item": "e",
+    "mode": "PWA",
+    "run": 1,
+    "startedAt": "2026-12-05T14:25:33.476Z",
+    "ms": 5492,
+    "args": "-i seg01.mp4 -filter_complex [0:v]trim=start_frame=15:end_frame=75,setpts=PTS-STARTPTS,format=yuv420p[v];[0:a]atrim=start=0.5:end=2.5,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360 -c:a aac -profile:a aac_low -b:a 128k -ar 48000 -ac 2 -movflags +faststart out_e.mp4",
+    "trim": {
+     "inFrame": 15,
+     "outFrame": 75,
+     "fps": 30
+    },
+    "outBytes": 1475403,
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 2000,
+      "durationMs": 2000
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 2000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 30720,
+       "durationMs": 2000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 60
+       },
+       "sampleCount": 60,
+       "keyframes": 2,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 2000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 2000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 48000,
+       "duration": 97024,
+       "durationMs": 2021.3333333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "768": 1,
+        "1024": 94
+       },
+       "sampleCount": 95,
+       "type": "audio",
+       "editDurationMs": 2000
+      }
+     ]
+    },
+    "frames": 60,
+    "wantFrames": 60,
+    "frameDiff": 0,
+    "videoDurationMs": 2000,
+    "videoDurationDiffMs": 0,
+    "audioDurationMs": 2000,
+    "videoCfr": true,
+    "videoFps": 30,
+    "summary": "出力60f（指定60f, 差0）映像尺2000.0ms（差0.0ms） High L42 CFR=true",
+    "ok": true,
+    "endedAt": "2026-12-05T14:25:38.975Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'seg01.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf60.16.100",
+     "  Duration: 00:00:03.00, start: 0.000000, bitrate: 8433 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 (h264) -> trim:default",
+     "  Stream #0:1 (aac) -> atrim:default",
+     "  format:default -> Stream #0:0 (libx264)",
+     "  asetpts:default -> Stream #0:1 (aac)",
+     "frame=    0 fps=0.0 q=0.0 size=       0kB time=-577014:32:22.77 bitrate=  -0.0kbits/s speed=N/A    ",
+     "[libx264 @ 0x15c5780] using SAR=1/1",
+     "[libx264 @ 0x15c5780] using cpu capabilities: none!",
+     "[libx264 @ 0x15c5780] profile High, level 4.2, 4:2:0, 8-bit",
+     "[libx264 @ 0x15c5780] 264 - core 164 - H.264/MPEG-4 AVC codec - Copyleft 2003-2022 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=30 keyint_min=16 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+     "Output #0, mp4, to 'out_e.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 libx264",
+     "    Side data:",
+     "      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A",
+     "  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 aac",
+     "frame=   13 fps=0.0 q=26.0 size=       0kB time=00:00:00.38 bitrate=   1.0kbits/s speed=0.756x    ",
+     "frame=   20 fps= 19 q=26.0 size=       0kB time=00:00:00.61 bitrate=   0.6kbits/s speed=0.598x    ",
+     "frame=   26 fps= 16 q=26.0 size=     256kB time=00:00:00.81 bitrate=2587.4kbits/s speed=0.502x    ",
+     "frame=   33 fps= 15 q=26.0 size=     256kB time=00:00:01.04 bitrate=2006.6kbits/s speed=0.463x    ",
+     "frame=   40 fps= 14 q=26.0 size=     512kB time=00:00:01.28 bitrate=3277.1kbits/s speed=0.457x    ",
+     "frame=   44 fps= 13 q=26.0 size=     768kB time=00:00:01.40 bitrate=4468.6kbits/s speed=0.426x    ",
+     "frame=   50 fps= 13 q=26.0 size=     768kB time=00:00:01.60 bitrate=3932.4kbits/s speed=0.418x    ",
+     "frame=   55 fps= 13 q=26.0 size=    1024kB time=00:00:01.77 bitrate=4737.8kbits/s speed=0.408x    ",
+     "[mp4 @ 0x15c6060] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame=   60 fps= 11 q=26.0 Lsize=    1441kB time=00:00:02.00 bitrate=5885.9kbits/s speed=0.368x    ",
+     "video:1406kB audio:32kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.244734%",
+     "[libx264 @ 0x15c5780] frame I:2     Avg QP:16.94  size: 97052",
+     "[libx264 @ 0x15c5780] frame P:18    Avg QP:18.44  size: 34535",
+     "[libx264 @ 0x15c5780] frame B:40    Avg QP:19.53  size: 15574",
+     "[libx264 @ 0x15c5780] consecutive B-frames:  6.7% 10.0% 10.0% 73.3%",
+     "[libx264 @ 0x15c5780] mb I  I16..4: 72.7% 25.0%  2.3%",
+     "[libx264 @ 0x15c5780] mb P  I16..4: 29.9% 14.1%  0.1%  P16..4: 17.0%  0.2%  0.1%  0.0%  0.0%    skip:38.6%",
+     "[libx264 @ 0x15c5780] mb B  I16..4:  4.8%  3.7%  0.0%  B16..8: 13.0%  0.5%  0.1%  direct:18.6%  skip:59.3%  L0:41.3% L1:58.2% BI: 0.5%",
+     "[libx264 @ 0x15c5780] 8x8 transform intra:33.9% inter:26.3%",
+     "[libx264 @ 0x15c5780] coded y,uvDC,uvAC intra: 43.7% 95.6% 85.6% inter: 2.1% 27.2% 2.3%",
+     "[libx264 @ 0x15c5780] i16 v,h,dc,p: 60% 21% 18%  1%",
+     "[libx264 @ 0x15c5780] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  6% 11% 80%  1%  1%  1%  1%  0%  0%",
+     "[libx264 @ 0x15c5780] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 19% 21%  3%  6%  4%  3%  7%  4%",
+     "[libx264 @ 0x15c5780] i8c dc,h,v,p: 70% 14% 14%  2%",
+     "[libx264 @ 0x15c5780] Weighted P-Frames: Y:0.0% UV:0.0%",
+     "[libx264 @ 0x15c5780] kb/s:5754.86",
+     "[aac @ 0x14f41b0] Qavg: 320.558",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "e",
+    "mode": "PWA",
+    "run": 2,
+    "startedAt": "2026-12-05T14:25:38.975Z",
+    "ms": 5641,
+    "args": "-i seg01.mp4 -filter_complex [0:v]trim=start_frame=15:end_frame=75,setpts=PTS-STARTPTS,format=yuv420p[v];[0:a]atrim=start=0.5:end=2.5,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360 -c:a aac -profile:a aac_low -b:a 128k -ar 48000 -ac 2 -movflags +faststart out_e.mp4",
+    "trim": {
+     "inFrame": 15,
+     "outFrame": 75,
+     "fps": 30
+    },
+    "outBytes": 1475403,
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 2000,
+      "durationMs": 2000
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 2000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 30720,
+       "durationMs": 2000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 60
+       },
+       "sampleCount": 60,
+       "keyframes": 2,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 2000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 2000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 48000,
+       "duration": 97024,
+       "durationMs": 2021.3333333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "768": 1,
+        "1024": 94
+       },
+       "sampleCount": 95,
+       "type": "audio",
+       "editDurationMs": 2000
+      }
+     ]
+    },
+    "frames": 60,
+    "wantFrames": 60,
+    "frameDiff": 0,
+    "videoDurationMs": 2000,
+    "videoDurationDiffMs": 0,
+    "audioDurationMs": 2000,
+    "videoCfr": true,
+    "videoFps": 30,
+    "summary": "出力60f（指定60f, 差0）映像尺2000.0ms（差0.0ms） High L42 CFR=true",
+    "ok": true,
+    "endedAt": "2026-12-05T14:25:44.618Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'seg01.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf60.16.100",
+     "  Duration: 00:00:03.00, start: 0.000000, bitrate: 8433 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 (h264) -> trim:default",
+     "  Stream #0:1 (aac) -> atrim:default",
+     "  format:default -> Stream #0:0 (libx264)",
+     "  asetpts:default -> Stream #0:1 (aac)",
+     "frame=    0 fps=0.0 q=0.0 size=       0kB time=-577014:32:22.77 bitrate=  -0.0kbits/s speed=N/A    ",
+     "[libx264 @ 0x152ec80] using SAR=1/1",
+     "[libx264 @ 0x152ec80] using cpu capabilities: none!",
+     "[libx264 @ 0x152ec80] profile High, level 4.2, 4:2:0, 8-bit",
+     "[libx264 @ 0x152ec80] 264 - core 164 - H.264/MPEG-4 AVC codec - Copyleft 2003-2022 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=30 keyint_min=16 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+     "Output #0, mp4, to 'out_e.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 libx264",
+     "    Side data:",
+     "      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A",
+     "  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 aac",
+     "frame=   13 fps=0.0 q=26.0 size=       0kB time=00:00:00.38 bitrate=   1.0kbits/s speed=0.703x    ",
+     "frame=   19 fps= 18 q=26.0 size=       0kB time=00:00:00.57 bitrate=   0.7kbits/s speed=0.546x    ",
+     "frame=   25 fps= 16 q=26.0 size=     256kB time=00:00:00.76 bitrate=2731.2kbits/s speed=0.477x    ",
+     "frame=   31 fps= 15 q=26.0 size=     256kB time=00:00:00.98 bitrate=2137.4kbits/s speed=0.462x    ",
+     "frame=   37 fps= 14 q=26.0 size=     512kB time=00:00:01.17 bitrate=3575.0kbits/s speed=0.432x    ",
+     "frame=   42 fps= 13 q=23.0 size=     512kB time=00:00:01.34 bitrate=3121.0kbits/s speed=0.417x    ",
+     "frame=   47 fps= 13 q=26.0 size=     768kB time=00:00:01.51 bitrate=4153.9kbits/s speed=0.403x    ",
+     "frame=   53 fps= 12 q=26.0 size=     768kB time=00:00:01.70 bitrate=3686.6kbits/s speed=0.399x    ",
+     "frame=   59 fps= 12 q=26.0 size=    1024kB time=00:00:01.92 bitrate=4369.3kbits/s speed=0.395x    ",
+     "[mp4 @ 0x14e36a0] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame=   60 fps= 11 q=26.0 Lsize=    1441kB time=00:00:02.00 bitrate=5885.9kbits/s speed=0.357x    ",
+     "video:1406kB audio:32kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.244734%",
+     "[libx264 @ 0x152ec80] frame I:2     Avg QP:16.94  size: 97052",
+     "[libx264 @ 0x152ec80] frame P:18    Avg QP:18.44  size: 34535",
+     "[libx264 @ 0x152ec80] frame B:40    Avg QP:19.53  size: 15574",
+     "[libx264 @ 0x152ec80] consecutive B-frames:  6.7% 10.0% 10.0% 73.3%",
+     "[libx264 @ 0x152ec80] mb I  I16..4: 72.7% 25.0%  2.3%",
+     "[libx264 @ 0x152ec80] mb P  I16..4: 29.9% 14.1%  0.1%  P16..4: 17.0%  0.2%  0.1%  0.0%  0.0%    skip:38.6%",
+     "[libx264 @ 0x152ec80] mb B  I16..4:  4.8%  3.7%  0.0%  B16..8: 13.0%  0.5%  0.1%  direct:18.6%  skip:59.3%  L0:41.3% L1:58.2% BI: 0.5%",
+     "[libx264 @ 0x152ec80] 8x8 transform intra:33.9% inter:26.3%",
+     "[libx264 @ 0x152ec80] coded y,uvDC,uvAC intra: 43.7% 95.6% 85.6% inter: 2.1% 27.2% 2.3%",
+     "[libx264 @ 0x152ec80] i16 v,h,dc,p: 60% 21% 18%  1%",
+     "[libx264 @ 0x152ec80] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  6% 11% 80%  1%  1%  1%  1%  0%  0%",
+     "[libx264 @ 0x152ec80] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 19% 21%  3%  6%  4%  3%  7%  4%",
+     "[libx264 @ 0x152ec80] i8c dc,h,v,p: 70% 14% 14%  2%",
+     "[libx264 @ 0x152ec80] Weighted P-Frames: Y:0.0% UV:0.0%",
+     "[libx264 @ 0x152ec80] kb/s:5754.86",
+     "[aac @ 0xed0660] Qavg: 320.558",
+     "Aborted()"
+    ]
+   },
+   {
+    "item": "e",
+    "mode": "PWA",
+    "run": 3,
+    "startedAt": "2026-12-05T14:25:44.619Z",
+    "ms": 5738,
+    "args": "-i seg01.mp4 -filter_complex [0:v]trim=start_frame=15:end_frame=75,setpts=PTS-STARTPTS,format=yuv420p[v];[0:a]atrim=start=0.5:end=2.5,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -profile:v high -level:v 4.2 -pix_fmt yuv420p -preset veryfast -crf 20 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -video_track_timescale 15360 -c:a aac -profile:a aac_low -b:a 128k -ar 48000 -ac 2 -movflags +faststart out_e.mp4",
+    "trim": {
+     "inFrame": 15,
+     "outFrame": 75,
+     "fps": 30
+    },
+    "outBytes": 1475403,
+    "probe": {
+     "movie": {
+      "timescale": 1000,
+      "duration": 2000,
+      "durationMs": 2000
+     },
+     "tracks": [
+      {
+       "edits": [
+        {
+         "segDur": 2000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 15360,
+       "duration": 30720,
+       "durationMs": 2000,
+       "handler": "vide",
+       "codec": "avc1",
+       "width": 1080,
+       "height": 1920,
+       "profileIdc": 100,
+       "levelIdc": 42,
+       "sttsDeltas": {
+        "512": 60
+       },
+       "sampleCount": 60,
+       "keyframes": 2,
+       "type": "video",
+       "cfr": true,
+       "fps": 30,
+       "editDurationMs": 2000
+      },
+      {
+       "edits": [
+        {
+         "segDur": 2000,
+         "mediaTime": 1024
+        }
+       ],
+       "timescale": 48000,
+       "duration": 97024,
+       "durationMs": 2021.3333333333333,
+       "handler": "soun",
+       "codec": "mp4a",
+       "channels": 2,
+       "sampleRate": 48000,
+       "sttsDeltas": {
+        "768": 1,
+        "1024": 94
+       },
+       "sampleCount": 95,
+       "type": "audio",
+       "editDurationMs": 2000
+      }
+     ]
+    },
+    "frames": 60,
+    "wantFrames": 60,
+    "frameDiff": 0,
+    "videoDurationMs": 2000,
+    "videoDurationDiffMs": 0,
+    "audioDurationMs": 2000,
+    "videoCfr": true,
+    "videoFps": 30,
+    "summary": "出力60f（指定60f, 差0）映像尺2000.0ms（差0.0ms） High L42 CFR=true",
+    "ok": true,
+    "endedAt": "2026-12-05T14:25:50.358Z",
+    "wentBackground": false,
+    "log": [
+     "ffmpeg version 5.1.4 Copyright (c) 2000-2023 the FFmpeg developers",
+     "  built with emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.40 (5c27e79dd0a9c4e27ef2326841698cdd4f6b5784)",
+     "  configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --nm=emnm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --extra-cflags='-I/opt/include -O3 -msimd128' --extra-cxxflags='-I/opt/include -O3 -msimd128' --disable-pthreads --disable-w32threads --disable-os2threads --enable-gpl --enable-libx264 --enable-libx265 --enable-libvpx --enable-libmp3lame --enable-libtheora --enable-libvorbis --enable-libopus --enable-zlib --enable-libwebp --enable-libfreetype --enable-libfribidi --enable-libass --enable-libzimg",
+     "  libavutil      57. 28.100 / 57. 28.100",
+     "  libavcodec     59. 37.100 / 59. 37.100",
+     "  libavformat    59. 27.100 / 59. 27.100",
+     "  libavdevice    59.  7.100 / 59.  7.100",
+     "  libavfilter     8. 44.100 /  8. 44.100",
+     "  libswscale      6.  7.100 /  6.  7.100",
+     "  libswresample   4.  7.100 /  4.  7.100",
+     "  libpostproc    56.  6.100 / 56.  6.100",
+     "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'seg01.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf60.16.100",
+     "  Duration: 00:00:03.00, start: 0.000000, bitrate: 8433 kb/s",
+     "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8291 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+     "    Metadata:",
+     "      handler_name    : VideoHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "      encoder         : Lavc60.31.102 libx264",
+     "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)",
+     "    Metadata:",
+     "      handler_name    : SoundHandler",
+     "      vendor_id       : [0][0][0][0]",
+     "Stream mapping:",
+     "  Stream #0:0 (h264) -> trim:default",
+     "  Stream #0:1 (aac) -> atrim:default",
+     "  format:default -> Stream #0:0 (libx264)",
+     "  asetpts:default -> Stream #0:1 (aac)",
+     "frame=    0 fps=0.0 q=0.0 size=       0kB time=-577014:32:22.77 bitrate=  -0.0kbits/s speed=N/A    ",
+     "[libx264 @ 0xedf990] using SAR=1/1",
+     "[libx264 @ 0xedf990] using cpu capabilities: none!",
+     "[libx264 @ 0xedf990] profile High, level 4.2, 4:2:0, 8-bit",
+     "[libx264 @ 0xedf990] 264 - core 164 - H.264/MPEG-4 AVC codec - Copyleft 2003-2022 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=30 keyint_min=16 scenecut=0 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=20.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+     "Output #0, mp4, to 'out_e.mp4':",
+     "  Metadata:",
+     "    major_brand     : isom",
+     "    minor_version   : 512",
+     "    compatible_brands: isomiso2avc1mp41",
+     "    encoder         : Lavf59.27.100",
+     "  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 30 fps, 15360 tbn",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 libx264",
+     "    Side data:",
+     "      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A",
+     "  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s",
+     "    Metadata:",
+     "      encoder         : Lavc59.37.100 aac",
+     "frame=   13 fps=0.0 q=26.0 size=       0kB time=00:00:00.38 bitrate=   1.0kbits/s speed=0.693x    ",
+     "frame=   19 fps= 18 q=26.0 size=       0kB time=00:00:00.57 bitrate=   0.7kbits/s speed=0.534x    ",
+     "frame=   25 fps= 15 q=26.0 size=     256kB time=00:00:00.76 bitrate=2731.2kbits/s speed=0.467x    ",
+     "frame=   31 fps= 14 q=26.0 size=     256kB time=00:00:00.98 bitrate=2137.4kbits/s speed=0.454x    ",
+     "frame=   37 fps= 13 q=26.0 size=     512kB time=00:00:01.17 bitrate=3575.0kbits/s speed=0.423x    ",
+     "frame=   42 fps= 13 q=23.0 size=     512kB time=00:00:01.34 bitrate=3121.0kbits/s speed=0.409x    ",
+     "frame=   47 fps= 12 q=26.0 size=     768kB time=00:00:01.51 bitrate=4153.9kbits/s speed=0.396x    ",
+     "frame=   53 fps= 12 q=26.0 size=     768kB time=00:00:01.70 bitrate=3686.6kbits/s speed=0.393x    ",
+     "frame=   58 fps= 12 q=26.0 size=    1024kB time=00:00:01.87 bitrate=4468.6kbits/s speed=0.387x    ",
+     "[mp4 @ 0x152d020] Starting second pass: moving the moov atom to the beginning of the file",
+     "frame=   60 fps= 10 q=26.0 Lsize=    1441kB time=00:00:02.00 bitrate=5885.9kbits/s speed=0.35x    ",
+     "video:1406kB audio:32kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.244734%",
+     "[libx264 @ 0xedf990] frame I:2     Avg QP:16.94  size: 97052",
+     "[libx264 @ 0xedf990] frame P:18    Avg QP:18.44  size: 34535",
+     "[libx264 @ 0xedf990] frame B:40    Avg QP:19.53  size: 15574",
+     "[libx264 @ 0xedf990] consecutive B-frames:  6.7% 10.0% 10.0% 73.3%",
+     "[libx264 @ 0xedf990] mb I  I16..4: 72.7% 25.0%  2.3%",
+     "[libx264 @ 0xedf990] mb P  I16..4: 29.9% 14.1%  0.1%  P16..4: 17.0%  0.2%  0.1%  0.0%  0.0%    skip:38.6%",
+     "[libx264 @ 0xedf990] mb B  I16..4:  4.8%  3.7%  0.0%  B16..8: 13.0%  0.5%  0.1%  direct:18.6%  skip:59.3%  L0:41.3% L1:58.2% BI: 0.5%",
+     "[libx264 @ 0xedf990] 8x8 transform intra:33.9% inter:26.3%",
+     "[libx264 @ 0xedf990] coded y,uvDC,uvAC intra: 43.7% 95.6% 85.6% inter: 2.1% 27.2% 2.3%",
+     "[libx264 @ 0xedf990] i16 v,h,dc,p: 60% 21% 18%  1%",
+     "[libx264 @ 0xedf990] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  6% 11% 80%  1%  1%  1%  1%  0%  0%",
+     "[libx264 @ 0xedf990] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 19% 21%  3%  6%  4%  3%  7%  4%",
+     "[libx264 @ 0xedf990] i8c dc,h,v,p: 70% 14% 14%  2%",
+     "[libx264 @ 0xedf990] Weighted P-Frames: Y:0.0% UV:0.0%",
+     "[libx264 @ 0xedf990] kb/s:5754.86",
+     "[aac @ 0x152f4a0] Qavg: 320.558",
+     "Aborted()"
+    ]
+   }
+  ],
+  "loads": [
+   {
+    "mode": "PWA",
+    "ms": 1601,
+    "at": "2026-12-05T14:23:05.163Z"
+   }
+  ],
+  "checks": {
+   "a|PWA": {
+    "value": "なし",
+    "note": ""
+   },
+   "b|PWA": {
+    "value": "なし",
+    "note": ""
+   }
+  }
+ }
+}
