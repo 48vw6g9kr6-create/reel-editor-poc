@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wasm PoC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ffmpeg.wasm PoC</title>
+<style>
+body{margin:0;padding:12px 14px 80px;font:15px/1.5 -apple-system,system-ui,sans-serif;background:#fff;color:#111}
+h1{font-size:19px;margin:4px 0 8px}h2{font-size:16px;margin:22px 0 6px;border-top:2px solid #111;padding-top:10px}
+button{font-size:16px;padding:10px 14px;margin:4px 6px 4px 0;border:1px solid #333;border-radius:8px;background:#f2f2f2;min-height:44px}
+button:disabled{opacity:.4}
+input[type=text],textarea{font-size:16px;width:100%;box-sizing:border-box;padding:6px;border:1px solid #999;border-radius:6px}
+label{display:block;margin:6px 0 2px;font-size:13px;color:#444}
+.st{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap;background:#f6f6f6;padding:6px;border-radius:6px;max-height:220px;overflow:auto}
+.ok{color:#0a7a2f;font-weight:600}.ng{color:#c00;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #bbb;padding:3px 4px;vertical-align:top;text-align:left}
+video{width:100%;max-height:60vh;background:#000;margin-top:6px}
+.mode{display:inline-block;padding:2px 8px;border-radius:10px;background:#111;color:#fff;font-size:13px}
+.telop{font-family:"Hiragino Mincho ProN",serif;font-size:18px;background:#f6f6f6;padding:6px;border-radius:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+details{margin:4px 0}summary{cursor:pointer}
+</style>
+</head>
+<body>
+<h1>ffmpeg.wasm PoC（iPhone実機測定）</h1>
+<div>実行形態：<span id="mode" class="mode">-</span>　<span id="busy"></span></div>
+
+<h2>0. 表紙情報（手入力）</h2>
+<label>iOSバージョン（設定→一般→情報）</label><input type="text" id="iosVer" placeholder="例 26.2">
+<label>回線種別（ページと素材の配信に使った回線）</label><input type="text" id="net" placeholder="Wi-Fi / モバイル">
+<label>備考（発熱・スロットリングの疑い等）</label><textarea id="memo" rows="2"></textarea>
+
+<h2>1. ffmpeg.wasm 読み込み</h2>
+<button id="btnLoad">読み込む</button>
+<div id="loadSt" class="st">未読み込み</div>
+
+<h2>a. 再レンダリング（1カット・テロップ＋ズーム）<small> Safari/PWA両方</small></h2>
+<div>テスト文（欠字確認用。常用漢字外を含む）：</div>
+<div class="telop" id="telopPreview"></div>
+<button id="btnA" disabled>3回連続実行</button>
+<div id="stA" class="st"></div>
+<video id="vA" controls playsinline hidden></video>
+<div class="row" id="chkA" hidden>欠字（豆腐・空白・別字）：
+  <label><input type="radio" name="glyph" value="なし"> なし</label>
+  <label><input type="radio" name="glyph" value="あり"> あり</label></div>
+<input type="text" id="glyphNote" placeholder="欠字の詳細（ありの場合）" hidden>
+
+<h2>b. 連結（20セグメント・ストリームコピー）<small> Safari/PWA両方</small></h2>
+<button id="btnB" disabled>3回連続実行</button>
+<div id="stB" class="st"></div>
+<video id="vB" controls playsinline hidden></video>
+<div class="row" id="chkB" hidden>境界の乱れ（コマ落ち・ブロックノイズ・黒フレーム）：
+  <label><input type="radio" name="seam" value="なし"> なし</label>
+  <label><input type="radio" name="seam" value="あり"> あり</label></div>
+<input type="text" id="seamNote" placeholder="乱れの詳細（ありの場合。何カット目の境界か）" hidden>
+
+<h2>c. loudnorm（音声のみ・-16 LUFS）<small> Safariのみ</small></h2>
+<button id="btnC" disabled>3回連続実行</button>
+<div id="stC" class="st"></div>
+
+<h2>d. ZIP展開（受け渡し一式）<small> Safariのみ</small></h2>
+<button id="btnD">3回連続実行（配信ZIP）</button>
+<label>または ファイルアプリのZIPを選んで3回展開</label><input type="file" id="zipFile" accept=".zip,application/zip">
+<div id="stD" class="st"></div>
+
+<h2>e. トリム（フレーム番号 15→75、60フレーム）<small> Safari/PWA両方</small></h2>
+<button id="btnE" disabled>3回連続実行</button>
+<div id="stE" class="st"></div>
+
+<h2>結果</h2>
+<div id="summary"></div>
+<div class="row">
+  <button id="btnCopy">結果JSONをコピー</button>
+  <button id="btnShare">共有／保存</button>
+  <button id="btnDl">ダウンロード</button>
+</div>
+<div id="exportSt" class="st" hidden></div>
+<details><summary>結果をすべて消去</summary>
+  <p>Safari/PWA両方の記録が消えます。消す前に結果JSONを保存してください。</p>
+  <button id="btnClear">本当に消去する</button>
+</details>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

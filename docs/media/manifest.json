@@ -1,0 +1,145 @@
+{
+ "segments": [
+  {
+   "file": "seg01.mp4",
+   "sizeBytes": 3162640,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg02.mp4",
+   "sizeBytes": 3189374,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg03.mp4",
+   "sizeBytes": 2707883,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg04.mp4",
+   "sizeBytes": 3218485,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg05.mp4",
+   "sizeBytes": 3257821,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg06.mp4",
+   "sizeBytes": 2917927,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg07.mp4",
+   "sizeBytes": 2856079,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg08.mp4",
+   "sizeBytes": 3088871,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg09.mp4",
+   "sizeBytes": 3094484,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg10.mp4",
+   "sizeBytes": 3059926,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg11.mp4",
+   "sizeBytes": 3214063,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg12.mp4",
+   "sizeBytes": 3073444,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg13.mp4",
+   "sizeBytes": 2896996,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg14.mp4",
+   "sizeBytes": 2345676,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg15.mp4",
+   "sizeBytes": 2963625,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg16.mp4",
+   "sizeBytes": 3440605,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg17.mp4",
+   "sizeBytes": 3067361,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg18.mp4",
+   "sizeBytes": 2785128,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg19.mp4",
+   "sizeBytes": 3293953,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  },
+  {
+   "file": "seg20.mp4",
+   "sizeBytes": 3476513,
+   "videoDurationMs": 3000,
+   "videoFrames": 90,
+   "audioDurationMs": 3000.0
+  }
+ ],
+ "expectedTotalMs": 60000
+}
