@@ -73,7 +73,7 @@ $("btnLoad").onclick = async () => {
     const ms = Math.round(performance.now() - t0);
     db.loads.push({ mode: MODE, ms, at: new Date().toISOString() }); saveDb();
     $("loadSt").textContent = `読み込み完了 ${ms} ms（取得＋初期化。参考値）`;
-    for (const b of ["btnA", "btnB", "btnC", "btnE"]) $(b).disabled = false;
+    for (const b of ["btnA", "btnB", "btnC", "btnE", "btnF1", "btnF2"]) $(b).disabled = false;
   } catch (e) {
     $("loadSt").textContent = "読み込み失敗：\n" + fmtErr(e);
     db.loads.push({ mode: MODE, ms: null, error: fmtErr(e), at: new Date().toISOString() }); saveDb();
@@ -276,8 +276,192 @@ $("btnE").onclick = () => series("e", $("btnE"), $("stE"), async () => {
     summary: `出力${v.sampleCount}f（指定${want}f, 差${v.sampleCount - want}）映像尺${v.durationMs.toFixed(1)}ms（差${(v.durationMs - wantMs).toFixed(1)}ms） ${profileName(v.profileIdc)} L${v.levelIdc} CFR=${v.cfr}` };
 });
 
+// ---------- f. 音声連結方式（f-1）と混在連結（f-2）：返答書 2026-12-05 ----------
+const SR = 48000;
+const LN = "loudnorm=I=-16:TP=-1.5:LRA=11";
+const SIL_THR = Math.round(32768 * Math.pow(10, -50 / 20)); // -50 dBFS
+async function loudMeasureArgs(inputs, filter) {
+  const start = logBuf.length;
+  await run([...inputs, "-filter_complex", `${filter}${LN}:print_format=json[aout]`, "-map", "[aout]", "-f", "null", "-"]);
+  const lines = logBuf.slice(start);
+  const i0 = lines.findIndex(l => l.trim() === "{");
+  const i1 = lines.findIndex((l, i) => i > i0 && l.trim() === "}");
+  if (i0 < 0 || i1 < 0) throw new Error("loudnorm JSONを取得できない");
+  return JSON.parse(lines.slice(i0, i1 + 1).join("\n"));
+}
+const lnApply = (m) => `${LN}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true:print_format=summary`;
+// 修正方式の音声グラフ：各セグメントをデコードし、edit list適用後の先頭から正確な尺（サンプル数）で切って連結
+function fixedAudioGraph(files, durMs, firstIdx) {
+  let g = "", cat = "";
+  files.forEach((f, i) => {
+    const n = Math.round(durMs[i] * SR / 1000);
+    g += `[${firstIdx + i}:a]atrim=start_sample=0:end_sample=${n},asetpts=PTS-STARTPTS[s${i}];`;
+    cat += `[s${i}]`;
+  });
+  return `${g}${cat}concat=n=${files.length}:v=0:a=1[acat];[acat]`;
+}
+// 現行方式：映像・音声とも stream copy で連結 → loudnorm（2パス）で音声のみ再エンコード
+async function pipelineCurrent(listName, out) {
+  const tmp = out + ".cat.mp4";
+  await del(tmp); await del(out);
+  const t0 = performance.now();
+  await run(["-f", "concat", "-safe", "0", "-i", listName, "-map", "0", "-c", "copy", "-movflags", "+faststart", tmp]);
+  const t1 = performance.now();
+  const m1 = await loudMeasureArgs(["-i", tmp], "[0:a]");
+  const t2 = performance.now();
+  await run(["-i", tmp, "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af", lnApply(m1),
+    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", out]);
+  const t3 = performance.now();
+  await del(tmp);
+  return { method: "現行方式（映像・音声stream copy連結 → loudnorm 2パス）", ms: Math.round(t3 - t0),
+    breakdown: { concatMs: Math.round(t1 - t0), loudnormPass1Ms: Math.round(t2 - t1), loudnormPass2EncodeMs: Math.round(t3 - t2) }, before: m1 };
+}
+// 修正方式：映像はconcat demuxerでstream copy、音声は正確な尺に切って連結し、loudnormと同一の1回の再エンコード
+// 開始ずれの補正：映像だけを取り出すffconcatリスト（stream＋exact_stream_id 1）を使う。
+// 通常のリストでは音声のpriming（-21.33ms）がconcat入力の開始時刻になり、映像先頭に21msの空きができる。
+// ※-copyts等のグローバルオプションはffmpeg.wasmでは次のexecに残留する（PC上で確認）ため使わない。
+async function writeList(name, files, videoOnly) {
+  const body = videoOnly ? ["ffconcat version 1.0", "stream", "exact_stream_id 1", ...files.map(f => `file '${f}'`)] : files.map(f => `file '${f}'`);
+  await ff.writeFile(name, new TextEncoder().encode(body.join("\n") + "\n"));
+}
+async function pipelineFixed(listName, files, durMs, out, { corrected = true } = {}) {
+  await writeList(listName, files, corrected);
+  await del(out);
+  const segIn = files.flatMap(f => ["-i", f]);
+  const t0 = performance.now();
+  const m1 = await loudMeasureArgs(segIn, fixedAudioGraph(files, durMs, 0));
+  const t1 = performance.now();
+  const args = ["-f", "concat", "-safe", "0", "-i", listName, ...segIn,
+    "-filter_complex", `${fixedAudioGraph(files, durMs, 1)}${lnApply(m1)}[aout]`,
+    "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", out];
+  await run(args);
+  const t2 = performance.now();
+  return { method: `修正方式（映像stream copy＋音声を各${durMs[0]}msに切って連結→loudnormと同一の1回の再エンコード）${corrected ? "／開始ずれ補正：映像のみのffconcatリスト（exact_stream_id 1）" : "／補正なし（通常のconcatリスト）"}`,
+    ms: Math.round(t2 - t0), breakdown: { loudnormPass1Ms: Math.round(t1 - t0), concatAndEncodeMs: Math.round(t2 - t1) }, before: m1, args: args.join(" ") };
+}
+// 出力の検査（計測外）：デコード後の音声実長、映像尺、開始位置、LUFS、境界の無音（サンプル単位）
+async function inspectOutput(out, nBoundaries, segMs) {
+  const data = await ff.readFile(out);
+  const p = mp4info(data);
+  const v = p.tracks.find(t => t.type === "video"), a = p.tracks.find(t => t.type === "audio");
+  const lead = (t) => t.edits.filter(e => e.mediaTime === -1).reduce((s, e) => s + e.segDur, 0) / p.movie.timescale * 1000;
+  await del("pcm.raw");
+  await run(["-i", out, "-map", "0:a", "-ac", "1", "-ar", String(SR), "-f", "s16le", "pcm.raw"]);
+  const raw = await ff.readFile("pcm.raw"); await del("pcm.raw");
+  const pcm = new Int16Array(raw.buffer, raw.byteOffset, Math.floor(raw.byteLength / 2));
+  const audioDecodedMs = pcm.length / SR * 1000;
+  const after = await loudMeasureArgs(["-i", out], "[0:a]");
+  const boundaries = [];
+  for (let k = 1; k <= nBoundaries; k++) {
+    const nominal = Math.round(k * segMs * SR / 1000);
+    // 現行方式ではデコード後の位置が境界ごとに後ろへずれるため、探索窓を後方に広げる（1境界あたり最大40ms）
+    const lo = Math.max(0, nominal - 4800), hi = Math.min(pcm.length, nominal + 4800 + k * 1920);
+    let best = 0, bestStart = -1, run0 = 0, st = 0;
+    for (let i = lo; i < hi; i++) {
+      if (Math.abs(pcm[i]) <= SIL_THR) { if (run0 === 0) st = i; run0++; if (run0 > best) { best = run0; bestStart = st; } }
+      else run0 = 0;
+    }
+    boundaries.push({ boundary: `${k}-${k + 1}`, nominalSample: nominal, searchFrom: lo, searchTo: hi,
+      startSample: best ? bestStart : null, endSample: best ? bestStart + best : null, samples: best, ms: +(best / SR * 1000).toFixed(3),
+      offsetFromNominalMs: best ? +((bestStart - nominal) / SR * 1000).toFixed(2) : null });
+  }
+  return { outBytes: data.length, probe: p, videoMs: v.durationMs, videoFrames: v.sampleCount, audioDecodedMs: +audioDecodedMs.toFixed(3),
+    audioMinusVideoMs: +(audioDecodedMs - v.durationMs).toFixed(3), audioTrackEditMs: a.editDurationMs ?? a.durationMs,
+    startOffset: { videoLeadingEmptyMs: lead(v), audioLeadingEmptyMs: lead(a), diffMs: lead(v) - lead(a) },
+    afterLufs: Number(after.input_i), after, silenceThresholdDbfs: -50, silenceThresholdAbs: SIL_THR, boundarySilence: boundaries, data };
+}
+const segFiles = async () => (await segManifest).segments.map(s => s.file);
+const segDur = async () => (await segManifest).segments.map(s => s.videoDurationMs);
+let f1FixedPassed = { Safari: null, PWA: null };
+
+$("btnF1").onclick = async () => {
+  const btn = $("btnF1"), st = $("stF1");
+  btn.disabled = true; $("busy").textContent = "実行中：f-1";
+  st.textContent = `${MODE} で現行方式と修正方式を交互に各${RUNS}回`;
+  try {
+    await prepB();
+    // 補正なしの開始ずれを1回だけ記録（計測外・参考）
+    const files = await segFiles(), dur = await segDur();
+    const ref = await pipelineFixed("list_f1_nocorr.txt", files, dur, "out_f1_nocorr.mp4", { corrected: false });
+    const refData = mp4info(await ff.readFile("out_f1_nocorr.mp4"));
+    const rv = refData.tracks.find(t => t.type === "video");
+    const refLead = rv.edits.filter(e => e.mediaTime === -1).reduce((s, e) => s + e.segDur, 0) / refData.movie.timescale * 1000;
+    await del("out_f1_nocorr.mp4");
+    db.notes = db.notes || {}; db.notes[`f1_nocorr|${MODE}`] = { videoLeadingEmptyMs: refLead, args: ref.args }; saveDb();
+    st.textContent += `\n（参考・計測外）補正なしの修正方式：映像先頭の空き ${refLead} ms`;
+  } catch (e) { st.textContent += "\n準備失敗: " + fmtErr(e); btn.disabled = false; $("busy").textContent = ""; return; }
+  const files = await segFiles(), dur = await segDur();
+  const fixedRecs = [];
+  for (let n = 1; n <= RUNS; n++) {
+    await measured("f1cur", n, st, async () => {
+      const r = await pipelineCurrent("list.txt", "out_f1_cur.mp4");
+      const ins = await inspectOutput("out_f1_cur.mp4", files.length - 1, dur[0]);
+      delete ins.data; await del("out_f1_cur.mp4");
+      return { ...r, ...ins, summary: `[現行] ${r.ms}ms 音声実長${ins.audioDecodedMs}ms−映像${ins.videoMs}ms=${ins.audioMinusVideoMs}ms 開始ずれ${ins.startOffset.diffMs}ms ${ins.afterLufs}LUFS` };
+    });
+    const rec = await measured("f1fix", n, st, async () => {
+      const r = await pipelineFixed("list_f1_fix.txt", files, dur, "out_f1_fix.mp4");
+      const ins = await inspectOutput("out_f1_fix.mp4", files.length - 1, dur[0]);
+      delete ins.data; await del("out_f1_fix.mp4");
+      const pass = Math.abs(ins.audioMinusVideoMs) <= 1000 / 30 && Math.abs(ins.startOffset.diffMs) < 1 && Math.abs(ins.afterLufs + 16) <= 1 && r.ms <= 60000;
+      return { ...r, ...ins, criteriaPass: pass, summary: `[修正] ${r.ms}ms 音声実長${ins.audioDecodedMs}ms−映像${ins.videoMs}ms=${ins.audioMinusVideoMs}ms 開始ずれ${ins.startOffset.diffMs}ms ${ins.afterLufs}LUFS 基準${pass ? "内" : "外"}` };
+    });
+    fixedRecs.push(rec);
+  }
+  f1FixedPassed[MODE] = fixedRecs.every(r => r.ok && r.criteriaPass);
+  st.textContent += `\n修正方式の基準判定（${MODE}）：${f1FixedPassed[MODE] ? "満たす" : "満たさない"}`;
+  $("busy").textContent = ""; btn.disabled = false;
+};
+
+// f-2：ネイティブ生成（奇数カット）と wasm 再レンダリング（偶数カット、測定aと同じ方法）を交互に連結
+let mixedReady = false;
+$("btnF2").onclick = () => series("f2", $("btnF2"), $("stF2"), async () => {
+  await prepB();
+  await ensureFile("ipam.ttf", "fonts/ipam.ttf");
+  await ff.writeFile("telop.txt", new TextEncoder().encode(TELOP));
+  const m = await segManifest;
+  if (!mixedReady) {
+    for (let i = 2; i <= m.segments.length; i += 2) {
+      const src = m.segments[i - 1].file, dst = `w${String(i).padStart(2, "0")}.mp4`;
+      $("stF2").textContent += `\n（準備・計測外）${src} を測定aの方法で再レンダリング → ${dst}`;
+      await run(["-i", src, "-filter_complex", FILTER_A, "-map", "[v]", "-map", "0:a", ...ENC_V, "-c:a", "copy", "-movflags", "+faststart", dst]);
+    }
+    mixedReady = true;
+  }
+  const mixed = m.segments.map((s, i) => (i % 2 === 1) ? `w${String(i + 1).padStart(2, "0")}.mp4` : s.file);
+  // 各ファイルのパラメータを記録（計測外）
+  db.notes = db.notes || {};
+  const params = [];
+  for (const f of mixed) { const t = mp4info(await ff.readFile(f)).tracks.find(x => x.type === "video"); params.push({ file: f, w: t.width, h: t.height, profile: t.profileIdc, level: t.levelIdc, fps: t.fps, cfr: t.cfr, frames: t.sampleCount, timescale: t.timescale }); }
+  db.notes[`f2_params|${MODE}`] = params; saveDb();
+}, async () => {
+  const m = await segManifest;
+  const mixed = m.segments.map((s, i) => (i % 2 === 1) ? `w${String(i + 1).padStart(2, "0")}.mp4` : s.file);
+  const dur = m.segments.map(s => s.videoDurationMs);
+  const fx = db.runs.filter(x => x.item === "f1fix" && x.mode === MODE).slice(-RUNS);
+  const useFixed = fx.length < RUNS ? true : fx.every(x => x.ok && x.criteriaPass);
+  const start = logBuf.length;
+  let r;
+  if (useFixed) r = await pipelineFixed("list_mixed_v.txt", mixed, dur, "out_f2.mp4");
+  else { await writeList("list_mixed.txt", mixed, false); r = await pipelineCurrent("list_mixed.txt", "out_f2.mp4"); }
+  const pipeLog = logBuf.slice(start);
+  const ins = await inspectOutput("out_f2.mp4", mixed.length - 1, dur[0]);
+  // 検証用デコード（計測外）：映像を全フレームデコードし、SPS/PPS不一致などのエラーがログに出るかを見る
+  const ds = logBuf.length;
+  await run(["-i", "out_f2.mp4", "-map", "0:v", "-f", "null", "-"]);
+  const decLog = logBuf.slice(ds);
+  const WARN = /(error|warn|invalid|corrupt|non[- ]?monoton|sps|pps|mismatch|conceal|decode_slice|missing|unsupported|discard|changed)/i;
+  const warnings = { pipeline: pipeLog.filter(l => WARN.test(l)), verifyDecode: decLog.filter(l => WARN.test(l)) };
+  showVideo($("vF2"), ins.data); delete ins.data; $("chkF2").hidden = false; $("mixNote").hidden = false;
+  const framesOk = ins.videoFrames === 1800;
+  return { ...r, ...ins, layout: mixed, audioMethodUsed: useFixed ? "修正方式" : "現行方式（f-1の修正方式が基準外のため）",
+    framesOk, warnings, ok: framesOk,
+    error: framesOk ? undefined : `総フレーム数が1800と不一致（${ins.videoFrames}）`,
+    summary: `${r.ms}ms ${ins.videoFrames}f 音声−映像=${ins.audioMinusVideoMs}ms 開始ずれ${ins.startOffset.diffMs}ms 警告(連結/検証デコード)=${warnings.pipeline.length}/${warnings.verifyDecode.length}件` };
+});
+
 // ---------- 目視チェック ----------
-for (const [name, key, note] of [["glyph", "a", "glyphNote"], ["seam", "b", "seamNote"]]) {
+for (const [name, key, note] of [["glyph", "a", "glyphNote"], ["seam", "b", "seamNote"], ["mix", "f2", "mixNote"]]) {
   const k = `${key}|${MODE}`;
   const saved = db.checks[k];
   if (saved) { const r = document.querySelector(`input[name=${name}][value="${saved.value}"]`); if (r) r.checked = true; $(note).value = saved.note ?? ""; }
@@ -313,14 +497,30 @@ function judge(item, s) {
     return (s.max <= LIMIT.e && fr) ? "目安内" : `目安超過（時間${s.max <= LIMIT.e ? "OK" : "NG"}／フレーム数${fr ? "OK" : "NG"}）`;
   }
   if (item === "c") return last.every(r => Math.abs(r.afterLufs + 16) <= 1) ? "目安内" : "目安超過（LUFS）";
+  if (item === "f1cur") return "記録のみ（比較用）";
+  if (item === "f1fix") {
+    const bad = [];
+    if (s.max > 60000) bad.push("時間");
+    if (!last.every(r => Math.abs(r.audioMinusVideoMs) <= 1000 / 30)) bad.push("音声実長差");
+    if (!last.every(r => Math.abs(r.startOffset?.diffMs ?? 1e9) < 1)) bad.push("開始ずれ");
+    if (!last.every(r => Math.abs(r.afterLufs + 16) <= 1)) bad.push("LUFS");
+    return bad.length ? `基準外（${bad.join("・")}）` : "目安内";
+  }
+  if (item === "f2") {
+    const bad = [];
+    if (!last.every(r => r.framesOk)) bad.push("フレーム数");
+    if (!last.every(r => Math.abs(r.audioMinusVideoMs) <= 1000 / 30)) bad.push("音声実長差（目安）");
+    const w = last.reduce((t, r) => t + r.warnings.pipeline.length + r.warnings.verifyDecode.length, 0);
+    return (bad.length ? `基準外（${bad.join("・")}）` : "目安内") + (w ? `／警告${w}件あり` : "");
+  }
   if (item === "d") return last.every(r => r.ok) ? "目安内" : "不合格（ファイル数）";
 }
 function renderSummary() {
   const rows = [];
-  for (const item of ["a", "b", "c", "d", "e"]) for (const mode of ["Safari", "PWA"]) {
+  for (const item of ["a", "b", "c", "d", "e", "f1cur", "f1fix", "f2"]) for (const mode of ["Safari", "PWA"]) {
     const s = stats(item, mode); if (!s.n) continue;
-    const chk = item === "a" ? db.checks[`a|${mode}`] : item === "b" ? db.checks[`b|${mode}`] : null;
-    rows.push(`<tr><td>${item}</td><td>${mode}</td><td>${s.n}</td><td>${s.median ?? "-"}</td><td>${s.max ?? "-"}</td><td class="${/目安内/.test(judge(item, s)) ? "ok" : "ng"}">${judge(item, s)}</td><td>${chk ? (item === "a" ? "欠字:" : "境界乱れ:") + (chk.value ?? "未") : ""}</td></tr>`);
+    const chk = ["a", "b", "f2"].includes(item) ? db.checks[`${item}|${mode}`] : null;
+    rows.push(`<tr><td>${item}</td><td>${mode}</td><td>${s.n}</td><td>${s.median ?? "-"}</td><td>${s.max ?? "-"}</td><td class="${/目安内/.test(judge(item, s)) ? "ok" : "ng"}">${judge(item, s)}</td><td>${chk ? (item === "a" ? "欠字:" : item === "b" ? "境界乱れ:" : "混在の乱れ:") + (chk.value ?? "未") : ""}</td></tr>`);
   }
   const loads = db.loads.map(l => `${l.mode}:${l.ms ?? "失敗"}ms`).join(" / ");
   $("summary").innerHTML = `<table><tr><th>項目</th><th>形態</th><th>回数</th><th>中央値ms</th><th>最大ms</th><th>目安判定</th><th>目視</th></tr>${rows.join("")}</table><div style="font-size:12px;margin-top:4px">wasm読み込み: ${loads || "-"}<br>※中央値・最大値は成功回のみ。失敗回がある項目は「不合格」と表示。判定は最大値で行う。SafariとPWAは保存領域が別のため、それぞれで結果JSONを保存してください。</div>`;
@@ -332,7 +532,7 @@ function exportJson() {
   return JSON.stringify({ exportedAt: new Date().toISOString(), mode: MODE, userAgent: navigator.userAgent,
     hardwareConcurrency: navigator.hardwareConcurrency ?? null, deviceMemory: navigator.deviceMemory ?? null,
     pageUrl: location.href, manual: { iosVersion: $("iosVer").value, network: $("net").value, memo: $("memo").value },
-    versions: VERSIONS, instruction: "PoC指示書 2026-12-05 更新版（測定e追加・b判定は映像トラック）", font: FONT_NAME, timebase: TIMEBASE, telopText: TELOP, encodeVideo: ENC_V.join(" "), filterA: FILTER_A,
+    versions: VERSIONS, instruction: "PoC指示書 2026-12-05 更新版＋返答書 2026-12-05（測定f）", font: FONT_NAME, timebase: TIMEBASE, telopText: TELOP, encodeVideo: ENC_V.join(" "), filterA: FILTER_A,
     db }, null, 1);
 }
 const fname = () => `poc_result_${MODE}_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.json`;

@@ -72,6 +72,21 @@ details{margin:4px 0}summary{cursor:pointer}
 <button id="btnE" disabled>3回連続実行</button>
 <div id="stE" class="st"></div>
 
+<h2>f-1. 音声連結方式の比較（現行 vs 修正）<small> Safari/PWA両方</small></h2>
+<div style="font-size:13px">現行方式と修正方式を交互に各3回。1回あたり数十秒。</div>
+<button id="btnF1" disabled>実行（各3回）</button>
+<div id="stF1" class="st"></div>
+
+<h2>f-2. 混在連結（ネイティブ／wasm再レンダリングを交互）<small> Safari/PWA両方・f-1の後に</small></h2>
+<div style="font-size:13px">初回のみ準備として偶数カット10本を再レンダリングします（約1〜2分）。</div>
+<button id="btnF2" disabled>3回連続実行</button>
+<div id="stF2" class="st"></div>
+<video id="vF2" controls playsinline hidden></video>
+<div class="row" id="chkF2" hidden>境界の乱れ（コマ落ち・ブロックノイズ・黒フレーム・再レンダリングカットとの画質の不連続）：
+  <label><input type="radio" name="mix" value="なし"> なし</label>
+  <label><input type="radio" name="mix" value="あり"> あり</label></div>
+<input type="text" id="mixNote" placeholder="乱れの詳細（ありの場合。何カット目の境界か）" hidden>
+
 <h2>結果</h2>
 <div id="summary"></div>
 <div class="row">
